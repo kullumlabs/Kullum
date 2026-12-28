@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12365a">
+<title>StudyOS — JAMB 2027</title>
+<style>
+:root{
+ --blue:#12365a;--blue2:#1a446c;--navy:#102b55;--ink:#172235;--muted:#718096;
+ --bg:#f4f7fb;--card:#fff;--line:#e8edf4;--green:#169b62;--pale:#eaf2ff;
+ --shadow:0 8px 28px rgba(25,55,95,.07);--radius:20px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(145deg,#12365a,#1a446c);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 27px 27px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;letter-spacing:-.6px;font-size:21px}.brand span{color:#c9e1ff}
+.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#ffffff25;border:1px solid #ffffff45;font-weight:800}
+.greeting{margin:23px 0 3px;font-size:13px;color:#d8e8ff}
+h1{font-size:25px;letter-spacing:-.8px;line-height:1.16;margin:0;font-weight:800}
+.header-sub{font-size:13px;color:#d8e8ff;margin:8px 0 0}
+main{padding:0 16px}
+.overview{margin-top:-1px;transform:translateY(-1px)}
+.hero-card{background:#fff;border-radius:20px;padding:17px 17px 16px;box-shadow:var(--shadow);border:1px solid #edf1f7}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.eyebrow{font-size:11px;letter-spacing:.65px;color:var(--muted);font-weight:750;text-transform:uppercase}
+.date-pill{font-size:11px;color:var(--blue);background:var(--pale);padding:7px 10px;border-radius:30px;font-weight:750}
+.big-number{font-size:35px;font-weight:850;letter-spacing:-1.5px;margin:7px 0 0;color:#102b55}
+.progress-track{height:8px;background:#edf1f6;border-radius:30px;overflow:hidden;margin:12px 0 9px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#12365a,#c9a227);border-radius:30px;transition:width .25s}
+.progress-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
+.metric{background:#fff;border:1px solid #edf1f7;border-radius:17px;padding:14px;box-shadow:var(--shadow)}
+.metric-icon{width:32px;height:32px;border-radius:11px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;font-size:16px;margin-bottom:9px}
+.metric strong{font-size:21px;display:block;letter-spacing:-.5px}.metric small{color:var(--muted);font-size:11px}
+.section-row{display:flex;align-items:center;justify-content:space-between;margin:21px 2px 11px}
+.section-row h2{font-size:16px;margin:0;font-weight:800;letter-spacing:-.2px}
+.link-btn{border:0;background:none;color:var(--blue);font-weight:750;font-size:12px;padding:5px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.quick{border:1px solid #edf1f7;background:#fff;border-radius:16px;padding:12px 4px 10px;text-align:center;box-shadow:0 4px 14px #16365b08;color:var(--ink)}
+.quick .qicon{width:38px;height:38px;border-radius:13px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;margin:0 auto 8px;font-size:18px}
+.quick span{font-size:10px;font-weight:750;display:block}
+.panel{background:#fff;border:1px solid #edf1f7;border-radius:19px;padding:16px;box-shadow:var(--shadow);margin-bottom:13px}
+.task{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f0f3f7}
+.task:last-child{border-bottom:0;padding-bottom:0}
+.task input{width:19px;height:19px;accent-color:var(--blue);margin:2px 0 0;flex:none}
+.task label{flex:1;font-size:13px;font-weight:700}
+.task small{display:block;color:var(--muted);font-size:11px;font-weight:450;margin-top:3px}
+.task.done label{text-decoration:line-through;color:#8a96a7}
+.tag{font-size:10px;font-weight:800;color:#087b4d;background:#e7f7ef;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.subject-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #f0f3f7}
+.subject-row:last-child{border:0}
+.subject-dot{width:35px;height:35px;border-radius:12px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;font-weight:850}
+.subject-info{flex:1}.subject-info b{font-size:13px;display:block}.subject-info small{font-size:11px;color:var(--muted)}
+.subject-action{font-size:11px;color:var(--blue);font-weight:750}
+.screen{display:none}.screen.active{display:block}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid #e8edf4}
+.nav-btn{border:0;background:none;color:#8793a5;font-size:10px;font-weight:700;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav-btn .nav-icon{font-size:19px;line-height:1.1}.nav-btn.active{color:var(--blue)}
+.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:6px}
+input[type=text],input[type=email],input[type=date],input[type=file],select,textarea{width:100%;border:1px solid #e3e9f1;background:#fbfcfe;color:var(--ink);border-radius:12px;padding:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#80b4f4;box-shadow:0 0 0 3px #e7f1ff}
+textarea{min-height:110px;resize:vertical}
+.primary{width:100%;border:0;background:var(--blue);color:#fff;padding:13px 16px;border-radius:13px;font-weight:800;box-shadow:0 5px 13px #12365a2b}
+.secondary{border:1px solid #dce6f3;background:#f6f9fe;color:var(--blue);padding:11px 13px;border-radius:12px;font-weight:750}
+.button-row{display:flex;gap:9px;flex-wrap:wrap}.button-row button{flex:1}
+.notice{font-size:11px;color:var(--muted);line-height:1.55}
+.dayline{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f3f7;font-size:12px}.dayline:last-child{border:0}
+.empty{color:var(--muted);font-size:12px;padding:14px 0}
+.timer{text-align:center;padding:15px 0}.timer-num{font-size:48px;font-weight:850;letter-spacing:-2px;color:var(--navy)}
+.timer-actions{display:flex;justify-content:center;gap:9px;margin-top:10px}
+.status{font-size:11px;color:var(--green);min-height:17px;margin-top:8px}
+.page-title{font-size:21px;font-weight:850;letter-spacing:-.6px;margin:17px 2px 4px}
+.page-sub{font-size:12px;color:var(--muted);margin:0 2px 16px}
+@media(min-width:520px){body{padding:18px 0}.app{border-radius:25px;overflow:hidden;box-shadow:0 20px 70px #183a6414;min-height:calc(100vh - 36px)}.bottom-nav{bottom:18px;border-radius:0 0 25px 25px}}
+
+.menu-list{display:grid;gap:9px}
+.menu-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border:1px solid #edf1f7;border-radius:14px;background:#fff;text-align:left;color:var(--ink);font-weight:750;width:100%}
+.menu-item span:last-child{color:var(--muted);font-size:12px}
+.syllabus-topic{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f0f3f7}
+.syllabus-topic:last-child{border:0}
+.syllabus-topic input{width:19px;height:19px;accent-color:var(--blue);margin:2px 0 0}
+.syllabus-topic label{flex:1;font-size:13px;font-weight:700}
+.syllabus-topic small{display:block;color:var(--muted);font-size:11px;font-weight:450;margin-top:3px}
+.syllabus-topic.read label{text-decoration:line-through;color:#8a96a7}
+.topic-count{font-size:11px;color:var(--blue);font-weight:800;background:var(--pale);padding:6px 9px;border-radius:20px}
+.small-danger{border:1px solid #f1dada;background:#fff8f8;color:#b54747;padding:9px 12px;border-radius:11px;font-weight:700;font-size:12px}
+.pomodoro-presets{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.pomodoro-presets button{border:1px solid #dce6f3;background:#f6f9fe;color:var(--blue);padding:8px 11px;border-radius:20px;font-size:11px;font-weight:800}
+.pomodoro-presets button.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
+.profile-avatar{width:58px;height:58px;border-radius:19px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center;font-size:22px;font-weight:850}
+
+
+.welcome-screen{position:fixed;inset:0;z-index:30;background:linear-gradient(145deg,#002244 0%,#12365a 48%,#24527f 100%);color:#fff;display:none;flex-direction:column;justify-content:space-between;padding:calc(30px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));overflow:auto}
+.welcome-screen.show{display:flex}
+.welcome-brand{font-size:23px;font-weight:900;letter-spacing:-.7px}.welcome-brand span{color:#b8dcff}
+.welcome-center{margin:auto 0;padding:40px 0}
+.welcome-avatar{width:94px;height:94px;border-radius:29px;border:3px solid #ffffffa8;object-fit:cover;background:#ffffff25;display:grid;place-items:center;font-size:32px;font-weight:850;margin-bottom:22px;box-shadow:0 10px 30px #003a8b44}
+.welcome-kicker{font-size:11px;letter-spacing:1.5px;color:#c8e3ff;font-weight:800;margin-bottom:12px}
+.welcome-title{font-size:36px;line-height:1.08;letter-spacing:-1.3px;font-weight:900;margin:0 0 12px}
+.welcome-copy{font-size:14px;line-height:1.65;color:#dcecff;max-width:330px}
+.welcome-start{border:0;background:#fff;color:#12365a;border-radius:15px;padding:16px 18px;font-size:15px;font-weight:850;width:100%;box-shadow:0 8px 24px #003c8b44}
+.welcome-footer{font-size:11px;color:#c5e0ff;text-align:center;margin-top:13px}
+.profile-photo-wrap{display:flex;align-items:center;gap:13px}
+.profile-photo{width:64px;height:64px;border-radius:20px;object-fit:cover;background:#eaf2ff;border:2px solid #e0ebfb}
+.fullscreen-timer{position:fixed;inset:0;z-index:50;display:none;background:radial-gradient(circle at 50% 30%,#1a446c,#002244 70%);color:#fff;align-items:center;justify-content:center;padding:25px 22px calc(25px + env(safe-area-inset-bottom));text-align:center}
+.fullscreen-timer.show{display:flex}
+.timer-inner{width:100%;max-width:440px}
+.timer-mark{font-weight:900;font-size:20px;letter-spacing:-.5px;margin-bottom:48px}
+.timer-mark span{color:#b8dcff}
+.timer-phase{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#cbe4ff;font-weight:800}
+.timer-large{font-size:clamp(68px,19vw,104px);font-weight:900;letter-spacing:-5px;line-height:1.15;margin:16px 0}
+.timer-ring{width:min(75vw,290px);height:min(75vw,290px);border:7px solid #ffffff2c;border-top-color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 25px;box-shadow:0 0 45px #002c7140}
+.timer-ring .timer-large{font-size:clamp(55px,15vw,82px);margin:0;letter-spacing:-4px}
+.timer-lock-note{font-size:13px;color:#d7eaff;line-height:1.6;margin:25px auto 0;max-width:310px}
+.timer-subject{font-size:13px;color:#d7eaff;margin-top:8px}
+body.timer-locked{overflow:hidden}
+
+.hidden{display:none!important}
+.task label,.syllabus-topic label{min-width:0;overflow-wrap:anywhere;cursor:pointer}
+button.subject-action{border:0;background:none;padding:10px 6px}
+.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+button:focus-visible,input:focus-visible{outline:3px solid #80b4f4;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.pick{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pick:focus-within{outline:3px solid #80b4f4}
+.field label.pick{display:block;text-align:center;font-size:13px;color:var(--blue);cursor:pointer}
+.pick input{font-size:16px}
+h1,#profileDisplayName,#profileDisplayEmail{overflow-wrap:anywhere}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:12px 16px 4px}
+.tabs button{flex:none;border:1px solid #dce6f3;background:#fff;color:var(--navy);border-radius:20px;padding:8px 13px;font-size:12px;font-weight:750}
+.tabs button.active{background:var(--navy);color:#fff}
+.class-card{background:var(--navy);color:#fff;border-radius:19px;padding:16px;margin:13px 0}
+.class-card div{margin-top:8px;font-size:13px}
+.menu-item{text-decoration:none}
+.brand{display:flex;align-items:center;gap:9px}.brand img{width:40px;height:40px;border-radius:11px}
+.brand span{color:#e5b93c}.avatar{background:#c9a227;border-color:#e5c35a}
+header{border-radius:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:13px 16px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:visible}
+.tabs button{border:1px solid transparent;border-radius:4px;background:none;font-size:13px;padding:11px}
+.tabs button.active{background:#fff;border-color:#c9a227;color:var(--navy)}
+.mock{background:#002749;color:#fff;border:2px solid #c9a227;border-radius:22px;padding:20px;margin:13px 0}
+.mock small{color:#e5c35a;font-weight:800;letter-spacing:1.5px}.mock h2{margin:7px 0;font-size:22px}
+.mock a{display:block;text-align:center;background:#c9a227;color:#002749;font-weight:850;padding:13px;border-radius:13px;text-decoration:none;margin-top:14px}
+.ring{width:64px;height:64px;flex:none;border-radius:50%;margin-left:auto;background:conic-gradient(#c9a227 var(--p),#e4e8ee 0);-webkit-mask:radial-gradient(circle,#0000 55%,#000 57%);mask:radial-gradient(circle,#0000 55%,#000 57%)}
+.class-card{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.class-card .session{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px}
+.top-actions{display:flex;align-items:center;gap:10px}.top-actions button{width:42px;height:42px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:18px}
+#splash{position:fixed;inset:0;z-index:99;background:#002749;color:#fff;display:grid;place-content:center;justify-items:center;gap:18px;font-size:30px;animation:bye .4s 1.3s forwards}
+#splash img{width:150px;height:150px;border-radius:34px}#splash span{color:#e5b93c}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+.drawer{background:#002749;color:#fff;padding:14px 22px}.drawer button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #ffffff22;color:#cdd9e8;padding:14px 0;font-size:15px}
+.who small{display:block;color:#9fb1c8;margin-bottom:8px}.drawer p{font-size:13px}
+footer{margin:28px -16px 0;background:#002749;color:#9fb1c8;padding:24px}footer b{display:block;color:#fff;letter-spacing:4px}footer em{color:#e5b93c;font-style:normal;font-size:13px}
+footer div{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}footer a{color:#cdd9e8;text-decoration:none;font-size:13px}
+body.dark{--ink:#e8eef8;--muted:#9fb1c8;--bg:#0b1524;--card:#14233a;--line:#263957;--navy:#e8eef8;--blue:#8fb8e8;--pale:#1d3150;background:var(--bg);color:var(--ink);color-scheme:dark}
+body.dark :is(.app,main){background:var(--bg)}
+body.dark :is(.hero-card,.metric,.quick,.panel,.bottom-nav,input,select,textarea,.secondary,.menu-item,.tabs,.tabs button.active,.class-card,.pomodoro-presets button,.welcome-start){background:#14233a;color:#e8eef8;border-color:#263957}
+body.dark .tabs button.active{border-color:#c9a227}
+</style>
+</head>
+<body>
+
+<div class="welcome-screen" id="welcomeScreen">
+ <div class="welcome-brand">Study<span>OS</span></div>
+ <div class="welcome-center">
+  <img class="welcome-avatar" id="welcomeAvatar" alt="Your profile picture" style="display:none">
+  <div class="welcome-avatar" id="welcomeInitial">S</div>
+  <div class="welcome-kicker">YOUR JAMB 2027 JOURNEY</div>
+  <h1 class="welcome-title" id="welcomeTitle">Welcome to<br>StudyOS.</h1>
+  <p class="welcome-copy" id="welcomeCopy">Your goals start with one focused session. When you're ready, let's begin.</p>
+ </div>
+ <div><button class="welcome-start" id="beginButton">Begin studying</button><div class="welcome-footer">Small steps. Consistent progress.</div></div>
+</div>
+<div class="fullscreen-timer" id="fullscreenTimer" role="dialog" aria-modal="true" aria-label="Active Pomodoro focus timer">
+ <div class="timer-inner">
+  <div class="timer-mark">Study<span>OS</span></div>
+  <div class="timer-phase" id="fullTimerPhase">FOCUS SESSION</div>
+  <div class="timer-ring"><div class="timer-large" id="fullTimerDisplay">25:00</div></div>
+  <div style="font-size:19px;font-weight:850" id="fullTimerTitle">Stay focused.</div>
+  <div class="timer-subject" id="fullTimerSubject">Biology</div>
+  <p class="timer-lock-note">Your focus session is running. The timer will remain on screen until it finishes. Keep going steadily — you can take a proper break afterwards.</p>
+ </div>
+</div>
+
+<div class="app">
+<div id="splash"><img src="data:image/jpeg;base64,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" alt="StudyOS"><b>Study<span>OS</span></b></div>
+<header>
+ <div class="topline"><div class="brand"><img src="data:image/jpeg;base64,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" alt="">Study<span>OS</span></div><div class="top-actions"><button id="bellBtn" aria-label="Reminders">🔔</button><div class="avatar">S</div><button id="drawerBtn" aria-label="Open menu">☰</button></div></div>
+ <div class="greeting" id="greeting">YOUR JAMB 2027 PREPARATION</div>
+ <h1 id="headerWelcome">Good to see you.<br>Let's make today count.</h1>
+ <p class="header-sub">One focused day at a time. Keep your preparation moving.</p>
+</header>
+<div id="drawer" class="drawer hidden">
+ <div class="who"><b id="dName"></b><small id="dEmail"></small></div>
+ <button data-go="home">Student dashboard</button><button data-go="menu">Profile and settings</button><button data-go="timetable">Timetable</button><button data-go="syllabus">Curriculum</button><button data-go="planner">Planner</button><button data-go="practice">Classes and books</button>
+ <button id="themeBtn">Dark theme</button>
+</div>
+<div id="bellPanel" class="drawer hidden"></div>
+<div class="tabs"><button data-screen="home">Overview</button><button data-screen="timetable">Timetable</button><button data-screen="progress">Progress</button><button data-screen="syllabus">Curriculum</button><button data-screen="planner">Planner</button><button data-screen="practice">Classes &amp; books</button><button data-screen="notes">Notes</button><button data-screen="menu">Profile</button></div>
+<main>
+ <section id="home" class="screen active">
+  <div id="mockCard"></div>
+  <div class="overview">
+   <div class="hero-card">
+    <div class="card-head"><span class="eyebrow">Today's study progress</span><span class="date-pill" id="todayDate"></span></div>
+    <div class="big-number" id="percent">0%</div>
+    <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+    <div class="progress-foot"><span id="taskCount">0 of 12 tasks completed</span><span id="progressMessage">Ready when you are</span></div>
+   </div>
+  </div>
+  <div class="class-card" id="todayClass"></div>
+  <div class="metrics">
+   <div class="metric"><div class="metric-icon">◷</div><strong id="hoursTotal">0h</strong><small>Independent study logged today</small></div>
+   <div class="metric"><div class="metric-icon">▦</div><strong id="daysTotal">0</strong><small>Days with recorded activity</small></div>
+  </div>
+  <div class="section-row"><h2>Quick actions</h2></div>
+  <div class="quick-grid">
+   <button class="quick" data-go="plan"><div class="qicon">☑</div><span>Daily plan</span></button>
+   <button class="quick" data-go="focus"><div class="qicon">◷</div><span>Focus timer</span></button>
+   <button class="quick" data-go="progress"><div class="qicon">▥</div><span>My progress</span></button>
+   <button class="quick" data-go="notes"><div class="qicon">✎</div><span>My notes</span></button>
+  </div>
+  <div class="section-row"><h2>Today's priorities</h2><button class="link-btn" data-go="plan">View plan</button></div>
+  <div class="panel" id="homeTasks"></div>
+  <div class="section-row"><h2>Study subjects</h2></div>
+  <div class="panel">
+   <div class="subject-row"><div class="subject-dot">B</div><div class="subject-info"><b>Biology</b><small>Understand concepts, then practise questions</small></div><button class="subject-action">Study</button></div>
+   <div class="subject-row"><div class="subject-dot">C</div><div class="subject-info"><b>Chemistry</b><small>Build foundations and solve problems</small></div><button class="subject-action">Study</button></div>
+   <div class="subject-row"><div class="subject-dot">P</div><div class="subject-info"><b>Physics</b><small>Learn formulas and apply them</small></div><button class="subject-action">Study</button></div>
+   <div class="subject-row"><div class="subject-dot">E</div><div class="subject-info"><b>English</b><small>Comprehension, lexis and grammar</small></div><button class="subject-action">Study</button></div>
+  </div>
+ </section>
+
+ <section id="plan" class="screen">
+  <h2 class="page-title">Daily study plan</h2><p class="page-sub">Tick a task only after you have actually completed it.</p>
+  <div class="panel">
+   <div class="field"><label for="datePicker">Choose date</label><input type="date" id="datePicker"></div>
+   <div class="card-head"><b style="font-size:14px">Independent study</b><span class="tag">Your own study time</span></div>
+   <div id="tasks"></div>
+  </div>
+  <div class="panel">
+   <div class="card-head"><b style="font-size:14px">TechMed JAMB class</b><span class="tag">7 PM – 11:10 PM</span></div>
+   <div id="techTasks"></div>
+  </div>
+  <div class="panel">
+   <b style="font-size:14px">Daily discipline</b>
+   <div id="disciplineTasks"></div>
+  </div>
+  <div class="panel">
+   <b style="font-size:14px">Today's focus</b>
+   <div class="field"><label for="focusText">Main topic or target</label><input type="text" id="focusText" placeholder="e.g. Organic chemistry — alkanes"></div>
+   <div class="field"><label for="hours">Independent study time</label><select id="hours"><option value="">Choose time...</option><option value="0.5">30 minutes</option><option value="1">1 hour</option><option value="1.5">1 hour 30 minutes</option><option value="2">2 hours</option><option value="2.5">2 hours 30 minutes</option><option value="3">3 hours</option><option value="4">4 hours</option></select></div>
+   <button class="primary" id="saveFocus">Save today's focus</button><div class="status" id="planStatus" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section id="focus" class="screen">
+  <h2 class="page-title">Focus session</h2><p class="page-sub">A quiet block of work. Keep your phone distractions away.</p>
+  <div class="panel">
+   <div class="timer"><div class="eyebrow">POMODORO TIMER</div><div class="timer-num" id="timerDisplay">25:00</div><div class="notice" id="timerLabel">Focus session · 25 minutes</div><div class="pomodoro-presets"><button class="selected" data-preset="25">25 min focus</button><button data-preset="5">5 min break</button><button data-preset="15">15 min break</button><button data-preset="50">50 min focus</button></div>
+    <div class="timer-actions"><button class="primary" id="timerStart">Start focus session</button></div>
+   </div>
+   <div class="field"><label for="timerSubject">What are you studying?</label><select id="timerSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option><option>JAMB past questions</option></select></div>
+   <p class="notice">Pomodoro idea: focus for 25 minutes, then take a 5-minute break. After four focus rounds, take a longer break. You can choose a different timer above. Protect your sleep; do not use this to extend study late into the night.</p>
+  </div>
+ </section>
+
+ <section id="progress" class="screen">
+  <h2 class="page-title">My progress</h2><p class="page-sub">Your recorded work, not guesses. Empty days are not counted.</p>
+  <div class="metrics">
+   <div class="metric"><div class="metric-icon">▦</div><strong id="trackedDays">0</strong><small>Days tracked</small></div>
+   <div class="metric"><div class="metric-icon">✓</div><strong id="average">0%</strong><small>Average task completion</small></div>
+  </div>
+  <div class="panel"><b style="font-size:14px">Curriculum by subject</b><div id="subjectProgress"></div></div>
+  <div class="panel"><b style="font-size:14px">Study history</b><div id="historyList"></div></div>
+  <div class="panel"><b style="font-size:14px">Backup your progress</b><p class="notice">Your data is stored in this browser on this device. Export a backup regularly, especially before clearing browser data.</p><div class="button-row"><button class="secondary" id="exportBtn">Export backup</button><button class="secondary" id="resetBtn">Reset selected day</button></div><div class="field"><label class="pick secondary">Restore a backup<input type="file" id="restoreFile" accept=".json,application/json"></label></div><div class="status" id="appStatus" aria-live="polite"></div><textarea id="exportFallback" class="hidden" readonly aria-label="Backup data"></textarea></div>
+ </section>
+
+ <section id="notes" class="screen">
+  <h2 class="page-title">Study notes</h2><p class="page-sub">Record what you learned and what needs another look.</p>
+  <div class="panel">
+   <div class="field"><label for="notesText">Daily reflection</label><textarea id="notesText" placeholder="What did you understand today? What confused you? What will you revise?"></textarea></div>
+   <button class="primary" id="saveNotes">Save reflection</button><div class="status" id="notesStatus" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section id="syllabus" class="screen">
+  <h2 class="page-title">My syllabus</h2><p class="page-sub">Add topics from your JAMB syllabus and tick each one when you have studied it.</p>
+  <div class="panel">
+   <b style="font-size:14px">Upload your syllabus</b>
+   <p class="notice">Pick a PDF, Word (.docx) or text file, or paste the text below. PDF and Word need internet. Check the text, delete anything that is not a topic, then sort it.</p>
+   <div class="field"><label class="pick secondary">Choose syllabus file<input type="file" id="syllabusFile" accept=".pdf,.docx,.txt"></label></div>
+   <div class="field"><label for="importSubject">Subject (used when the text does not name one)</label><select id="importSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option></select></div>
+   <div class="field"><label for="importText">Syllabus text</label><textarea id="importText" placeholder="1. Cell structure&#10;(a) Cell organelles&#10;2. Nutrition"></textarea></div>
+   <div class="button-row"><button class="primary" id="importBtn">Sort into topics</button><button class="secondary hidden" id="undoImport">Undo</button></div>
+   <div class="status" id="importStatus" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+   <div class="field"><label for="syllabusSubject">Subject</label><select id="syllabusSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option></select></div>
+   <div class="field"><label for="topicName">Topic</label><input type="text" id="topicName" placeholder="e.g. Cell structure and organisation"></div>
+   <div class="field"><label for="topicDetail">Optional note / subtopic</label><input type="text" id="topicDetail" placeholder="e.g. Organelles and their functions"></div>
+   <button class="primary" id="addTopic">Add syllabus topic</button><div class="status" id="syllabusStatus" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+   <div class="card-head"><b style="font-size:14px">Your syllabus progress</b><span class="topic-count" id="syllabusOverall">0 / 0 read</span></div>
+   <div class="progress-track"><div class="progress-fill" id="syllabusBar"></div></div>
+   <div class="progress-foot"><span id="syllabusPercent">0% completed</span><span>All subjects</span></div>
+  </div>
+  <div class="panel">
+   <div class="field"><label for="syllabusFilter">Show subject</label><select id="syllabusFilter"><option>All subjects</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option></select></div>
+   <div id="syllabusList"></div>
+  </div>
+ </section>
+
+ <section id="timetable" class="screen">
+  <h2 class="page-title">Class timetable</h2><p class="page-sub">Session A 7:00–9:00 PM, break 10 minutes, Session B 9:10–11:10 PM.</p>
+  <div class="panel" id="weekList"></div>
+ </section>
+ <section id="planner" class="screen">
+  <h2 class="page-title">Study planner</h2><p class="page-sub">Shares your unfinished topics across the days left, keeping the last 14 days for revision.</p>
+  <div class="panel"><div class="field"><label for="examDate">Your UTME date (a guess is fine)</label><input type="date" id="examDate"></div><p class="notice" id="planSummary"></p></div>
+  <div class="panel"><b style="font-size:14px">Study these next</b><div id="planList"></div></div>
+ </section>
+ <section id="practice" class="screen">
+  <h2 class="page-title">Practice</h2><p class="page-sub">These open TECHMED's own sites.</p>
+  <div class="panel menu-list">
+   <a class="menu-item" href="https://kairo.techmedng.com" target="_blank" rel="noopener"><span>KAIRO CBT practice</span><span>Open ›</span></a>
+   <a class="menu-item" href="https://techmedng.com/quizzes" target="_blank" rel="noopener"><span>Quizzes</span><span>Open ›</span></a>
+   <a class="menu-item" href="https://techmedng.com/dashboard/" target="_blank" rel="noopener"><span>TECHMED dashboard and classrooms</span><span>Open ›</span></a>
+   <a class="menu-item" href="https://techmedng.com/resources?view=bookshelf" target="_blank" rel="noopener"><span>Bookshelf</span><span>Open ›</span></a>
+  </div>
+ </section>
+
+ <section id="menu" class="screen">
+  <h2 class="page-title">Menu & profile</h2><p class="page-sub">Manage your StudyOS profile and app preferences.</p>
+  <div class="panel">
+   <div class="profile-photo-wrap">
+    <img class="profile-photo" id="profilePhotoPreview" alt="Profile picture" style="display:none">
+    <div class="profile-avatar" id="profileInitial">S</div>
+    <div><b id="profileDisplayName">Student</b><div class="notice" id="profileDisplayEmail">Add your email address</div></div>
+   </div>
+   <div class="field"><label class="pick secondary">Choose profile picture<input type="file" id="profilePhoto" accept="image/*"></label><div class="status" id="photoStatus" aria-live="polite"></div><p class="notice">It stays in this browser on this device.</p></div>
+  </div>
+  <div class="section-row"><h2>Your JAMB syllabus</h2></div>
+  <div class="panel">
+   <p class="notice">Upload a PDF, Word (.docx), or text syllabus here. StudyOS extracts the text for your Syllabus page.</p>
+   <div class="field"><label class="pick secondary">Upload syllabus file<input type="file" id="profileSyllabusFile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"></label></div>
+   <div class="field"><label for="profileImportSubject">Default subject</label><select id="profileImportSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option></select></div>
+   <div class="status" id="profileSyllabusStatus" aria-live="polite"></div>
+   <button class="secondary" type="button" id="openSyllabusFromProfile">View imported topics</button>
+  </div>
+  <div class="section-row"><h2>Personal information</h2></div>
+  <div class="panel">
+   <div class="field"><label for="profileName">Your name</label><input type="text" id="profileName" placeholder="Enter your name"></div>
+   <div class="field"><label for="profileEmail">Email address</label><input type="email" id="profileEmail" placeholder="you@example.com"></div>
+   <button class="primary" id="saveProfile">Save profile</button><div class="status" id="profileStatus" aria-live="polite"></div>
+   <p class="notice">Your profile details are saved only in this browser. They are not sent to a server.</p>
+  </div>
+  <div class="section-row"><h2>App menu</h2></div>
+  <div class="panel menu-list">
+   <button class="menu-item" data-menu-go="home"><span>⌂ &nbsp; Dashboard</span><span>Open ›</span></button>
+   <button class="menu-item" data-menu-go="plan"><span>☑ &nbsp; Daily study plan</span><span>Open ›</span></button>
+   <button class="menu-item" data-menu-go="syllabus"><span>▤ &nbsp; JAMB syllabus</span><span>Open ›</span></button>
+   <button class="menu-item" data-menu-go="focus"><span>◷ &nbsp; Pomodoro timer</span><span>Open ›</span></button>
+   <button class="menu-item" data-menu-go="progress"><span>▥ &nbsp; Progress & backup</span><span>Open ›</span></button>
+  </div>
+ </section>
+
+<footer><b>STUDYOS</b><em>One focused day at a time.</em>
+ <div><a href="https://kairo.techmedng.com" target="_blank" rel="noopener">KAIRO (free CBT)</a><a href="https://techmedng.com/quizzes" target="_blank" rel="noopener">Quizzes</a><a href="https://techmedng.com/dashboard/" target="_blank" rel="noopener">TECHMED dashboard</a><a href="https://techmedng.com/resources?view=bookshelf" target="_blank" rel="noopener">Study books</a></div></footer>
+</main>
+<nav class="bottom-nav" aria-label="Main navigation">
+ <button class="nav-btn active" data-screen="home"><span class="nav-icon">⌂</span>Home</button>
+ <button class="nav-btn" data-screen="plan"><span class="nav-icon">☑</span>Plan</button>
+ <button class="nav-btn" data-screen="syllabus"><span class="nav-icon">▤</span>Syllabus</button>
+ <button class="nav-btn" data-screen="progress"><span class="nav-icon">▥</span>Progress</button>
+ <button class="nav-btn" data-screen="menu"><span class="nav-icon">☰</span>Menu</button>
+</nav>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY="studyos_moniepoint_style_v1";
+const groups=[
+ {id:"independent",title:"Independent study",items:[
+  ["Biology","Focused study session"],["Chemistry","Focused study session"],["Physics","Focused study session"],
+  ["English","Focused study session"],["JAMB past questions","Timed practice"],["Review mistakes","Correct errors and record weak areas"]
+ ]},
+ {id:"techmed",title:"TechMed",items:[
+  ["Attend TechMed class","7:00 PM – 11:10 PM"],["Review today's lesson","After class or at your next suitable session"],
+  ["Attempt lesson questions","Check understanding, not just attendance"]
+ ]},
+ {id:"discipline",title:"Daily discipline",items:[
+  ["Control phone distractions","Keep the phone away during focused work"],
+  ["Protect sleep","Consistency beats all-nighters"],["Prepare tomorrow","Choose the first task before you stop"]
+ ]}
+];
+const allTasks=()=>groups.flatMap(g=>g.items.map(x=>x[0]));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+let selected=today(),db={},storageOK=true,timerSeconds=1500,timerHandle=null,timerMode=25,profile={name:"",email:"",photo:""},syllabus=[],welcomeSeen=false;
+function blank(){return {checks:{},focus:"",hours:"",notes:""}}
+function safeStatus(id,msg){if($(id))$(id).textContent=msg}
+function loadDB(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed)){
+ if(parsed.records){
+   db=parsed.records&&typeof parsed.records==="object"?parsed.records:{};
+   const savedProfile=parsed.profile&&typeof parsed.profile==="object"?parsed.profile:{};
+   profile={name:String(savedProfile.name||""),email:String(savedProfile.email||""),photo:typeof savedProfile.photo==="string"?savedProfile.photo:"",examDate:String(savedProfile.examDate||"")};
+   syllabus=Array.isArray(parsed.syllabus)?parsed.syllabus.filter(t=>t&&typeof t==="object"&&t.topic):[];
+   welcomeSeen=!!parsed.welcomeSeen;
+  }
+ else db=parsed;
+}}}catch(e){storageOK=false;safeStatus("appStatus","Browser storage is unavailable. Export a backup before closing this page.")}}
+function saveDB(){if(!storageOK){safeStatus("appStatus","Saved data could not be read, so it is not being overwritten. Export a backup.");return false}try{localStorage.setItem(KEY,JSON.stringify({records:db,profile,syllabus,welcomeSeen}));safeStatus("appStatus","Saved on this device.");return true}catch(e){safeStatus("appStatus","Could not save. Storage may be full or blocked. Export a backup.");return false}}
+function record(d=selected){const x={...blank(),...db[d]};x.checks=x.checks||{};return x}
+function ensure(d=selected){return db[d]=record(d)}
+function meaningful(r){return !!(r&&(Object.values(r.att||{}).some(Boolean)||Object.values(r.checks||{}).some(Boolean)||String(r.focus||"").trim()||String(r.hours||"").trim()||String(r.notes||"").trim()))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function taskHTML(items,r,p){return items.map(([name,desc],i)=>`<div class="task ${r.checks[name]?"done":""}"><input type="checkbox" id="${p}${i}" data-task="${esc(name)}" ${r.checks[name]?"checked":""}><label for="${p}${i}">${esc(name)}<small>${esc(desc)}</small></label></div>`).join("")}
+function renderLists(){
+ const r=record();
+ $("tasks").innerHTML=taskHTML(groups[0].items,r,"a");
+ $("techTasks").innerHTML=taskHTML(groups[1].items,r,"b");
+ $("disciplineTasks").innerHTML=taskHTML(groups[2].items,r,"c");
+}
+function renderPlan(){
+ const r=record();renderLists();
+ $("datePicker").value=selected;$("focusText").value=r.focus||"";$("hours").value=r.hours||"";$("notesText").value=r.notes||"";
+}
+function renderProgress(){
+ const r=record(today()),n=allTasks().length,done=allTasks().filter(k=>r.checks[k]).length,p=Math.round(done/n*100);
+ $("percent").textContent=p+"%";$("bar").style.width=p+"%";$("taskCount").textContent=`${done} of ${n} tasks completed`;
+ $("progressMessage").textContent=p===100?"Plan complete":p>=50?"Good momentum":done?"Keep building momentum":"Ready when you are";
+ $("hoursTotal").textContent=(r.hours||"0")+"h";
+ const entries=Object.entries(db).filter(([d,x])=>meaningful(x)).sort((a,b)=>b[0].localeCompare(a[0]));
+ $("daysTotal").textContent=entries.length;$("trackedDays").textContent=entries.length;
+ let total=0,doneAll=0;
+ entries.forEach(([d,x])=>{total+=n;doneAll+=allTasks().filter(k=>x.checks?.[k]).length});
+ $("average").textContent=total?Math.round(doneAll/total*100)+"%":"0%";
+ $("historyList").innerHTML=entries.length?entries.map(([d,x])=>{const c=allTasks().filter(k=>x.checks?.[k]).length;return `<div class="dayline"><span>${esc(d)}</span><b>${Math.round(c/n*100)}% · ${c}/${n}</b></div>`}).join(""):'<div class="empty">No activity recorded yet. Complete or save something to start your history.</div>';
+ $("homeTasks").innerHTML=groups[0].items.slice(0,4).map(([name,desc],i)=>`<div class="task ${r.checks[name]?"done":""}"><input type="checkbox" id="h${i}" data-task="${esc(name)}" ${r.checks[name]?"checked":""}><label for="h${i}">${esc(name)}<small>${esc(desc)}</small></label></div>`).join("");
+}
+function refresh(){renderPlan();renderProgress()}
+function setTask(name,value,date){ensure(date).checks[name]=value;saveDB();renderLists();renderProgress()}
+document.addEventListener("change",e=>{const el=e.target.closest("input[data-task]");if(el){const id=el.id;setTask(el.dataset.task,el.checked,id[0]==="h"?today():selected);$(id)?.focus({preventScroll:true})}});
+function go(screen){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===screen));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.screen===screen));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.screen===screen));if(screen==="progress")renderProgress();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.screen)));
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>go(b.dataset.screen)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+$("datePicker").addEventListener("change",e=>{selected=e.target.value||today();refresh()});
+$("saveFocus").addEventListener("click",()=>{const r=ensure();r.focus=$("focusText").value.trim();r.hours=$("hours").value;saveDB();renderProgress();safeStatus("planStatus","Focus target saved.")});
+$("saveNotes").addEventListener("click",()=>{ensure().notes=$("notesText").value;saveDB();renderProgress();safeStatus("notesStatus","Reflection saved.")});
+$("exportBtn").addEventListener("click",async()=>{
+ const data=JSON.stringify({app:"StudyOS",version:1,exportedAt:new Date().toISOString(),records:db,profile,syllabus,welcomeSeen},null,2);
+ try{const dl=window.claude?await window.claude.use("downloads"):null;if(!dl)throw new Error("none");await dl.save({filename:"studyos-backup.json",data});safeStatus("appStatus","Backup saved.")}
+ catch(e){$("exportFallback").classList.remove("hidden");$("exportFallback").value=data;$("exportFallback").select();safeStatus("appStatus","Copy the backup text below and save it as a .json file.")}
+});
+
+$("resetBtn").addEventListener("click",()=>{if($("resetBtn").dataset.armed!=="yes"){$("resetBtn").dataset.armed="yes";$("resetBtn").textContent="Tap again to confirm";safeStatus("appStatus","Tap again within a few seconds to clear this selected day.");setTimeout(()=>{$("resetBtn").dataset.armed="";$("resetBtn").textContent="Reset selected day"},4000);return}delete db[selected];$("resetBtn").dataset.armed="";$("resetBtn").textContent="Reset selected day";saveDB();refresh();safeStatus("appStatus","Selected day reset.")});
+function renderClock(){const d=new Date(),h=d.getHours();$("todayDate").textContent=d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});$("greeting").textContent=(h<12?"GOOD MORNING":h<17?"GOOD AFTERNOON":"GOOD EVENING")+" · JAMB 2027"}
+let currentDay=today();
+function syncDay(){renderClock();if(today()===currentDay)return;const follow=selected===currentDay;currentDay=today();if(follow){selected=currentDay;renderPlan()}renderProgress();renderExtras()}
+renderClock();setInterval(()=>{syncDay();renderExtras()},60000);
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function finishFullTimer(){
+ if(timerHandle)clearInterval(timerHandle);timerHandle=null;
+ $("fullscreenTimer").classList.remove("show");document.querySelector(".app").inert=false;navigator.vibrate?.([300,150,300]);document.body.classList.remove("timer-locked");
+ $("timerDisplay").textContent=fmtTime(timerMode*60);$("timerStart").textContent="Start focus session";
+ $("timerLabel").textContent="Timer complete. Take a proper break.";
+}
+$("timerStart").addEventListener("click",()=>{
+ if(timerHandle)return;
+ timerSeconds=timerMode*60;
+ const subject=$("timerSubject").value;
+ const isFocus=timerMode===25||timerMode===50;
+ $("fullTimerPhase").textContent=isFocus?"FOCUS SESSION":"BREAK TIME";
+ $("fullTimerTitle").textContent=isFocus?"Stay focused.":"Take a breather.";
+ $("fullTimerSubject").textContent=subject;
+ $("fullscreenTimer").classList.add("show");document.querySelector(".app").inert=true;document.body.classList.add("timer-locked");
+ $("fullTimerDisplay").textContent=fmtTime(timerSeconds);
+ $("timerStart").textContent="Session running";
+ timerEnd=Date.now()+timerSeconds*1000;
+ timerHandle=setInterval(tick,250);
+});
+let timerEnd=0;
+function tick(){
+ if(!timerHandle)return;
+ timerSeconds=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
+ $("fullTimerDisplay").textContent=fmtTime(timerSeconds);
+ if(timerSeconds===0)finishFullTimer();
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();syncDay()}});
+
+function renderProfile(){
+  $("profileName").value=profile.name||"";
+  $("profileEmail").value=profile.email||"";
+  $("profileDisplayName").textContent=profile.name||"Student";
+  $("profileDisplayEmail").textContent=profile.email||"Add your email address";
+  const initial=(profile.name||"S").trim().charAt(0).toUpperCase()||"S";
+  $("profileInitial").textContent=initial;
+  const top=document.querySelector(".avatar");
+  if(profile.photo){
+   top.innerHTML="";
+   const topImg=document.createElement("img");topImg.src=profile.photo;topImg.alt="Profile picture";top.appendChild(topImg);
+  }else top.textContent=initial;
+  const preview=$("profilePhotoPreview"),welcomeImg=$("welcomeAvatar"),welcomeInitial=$("welcomeInitial");
+  if(profile.photo){
+   preview.src=profile.photo;preview.style.display="block";$("profileInitial").style.display="none";
+   welcomeImg.src=profile.photo;welcomeImg.style.display="block";welcomeInitial.style.display="none";
+  }else{
+   preview.removeAttribute("src");preview.style.display="none";$("profileInitial").style.display="grid";
+   welcomeImg.removeAttribute("src");welcomeImg.style.display="none";welcomeInitial.style.display="grid";
+  }
+  $("welcomeTitle").innerHTML=profile.name?"Welcome back,<br>"+esc(profile.name)+".":"Welcome to<br>StudyOS.";
+  $("welcomeCopy").textContent=profile.name?"Your JAMB 2027 preparation is waiting. Ready to make today count?":"Your goals start with one focused session. When you're ready, let's begin.";
+  $("headerWelcome").innerHTML=profile.name?"Welcome, "+esc(profile.name)+".<br>Let's make today count.":"Good to see you.<br>Let's make today count.";
+  document.title=profile.name?profile.name+" — StudyOS":"StudyOS — JAMB 2027";
+}
+
+$("profilePhoto").addEventListener("change",e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){safeStatus("photoStatus","Please choose an image file.");e.target.value="";return}
+ if(file.size>15*1024*1024){safeStatus("photoStatus","Choose an image under 15 MB.");e.target.value="";return}
+ safeStatus("photoStatus","Preparing picture…");
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{
+  try{
+   const c=document.createElement("canvas"),k=Math.min(1,360/Math.max(img.width,img.height));
+   c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+   const ctx=c.getContext("2d");if(!ctx)throw new Error("Canvas unavailable");
+   ctx.drawImage(img,0,0,c.width,c.height);
+   const compressed=c.toDataURL("image/jpeg",.72);
+   if(compressed.length>1800000)throw new Error("Image too large");
+   profile.photo=compressed;renderProfile();const saved=saveDB();
+   safeStatus("photoStatus",saved?"Picture uploaded and saved.":"Picture uploaded for this session; browser storage is unavailable.");
+  }catch(err){safeStatus("photoStatus","Could not save this image. Try a smaller JPG or PNG.");}
+  finally{URL.revokeObjectURL(url);e.target.value="";}
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);e.target.value="";safeStatus("photoStatus","Image could not be opened. Try JPG or PNG.");};
+ img.src=url;
+});
+
+$("saveProfile").addEventListener("click",()=>{
+ const name=$("profileName").value.trim(),email=$("profileEmail").value.trim();
+ if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){safeStatus("profileStatus","Enter a valid email address, or leave it blank.");return}
+ profile={...profile,name,email};saveDB();renderProfile();safeStatus("profileStatus","Profile saved on this device.");
+});
+function renderSyllabus(){
+ renderExtras();
+ const filter=$("syllabusFilter").value;
+ const filtered=syllabus.filter(t=>filter==="All subjects"||t.subject===filter);
+ const read=syllabus.filter(t=>t.read).length,total=syllabus.length,pct=total?Math.round(read/total*100):0;
+ $("syllabusOverall").textContent=`${read} / ${total} read`;$("syllabusBar").style.width=pct+"%";$("syllabusPercent").textContent=pct+"% completed";
+ $("syllabusList").innerHTML=filtered.length?filtered.map(t=>`<div class="syllabus-topic ${t.read?"read":""}"><input type="checkbox" id="s-${esc(t.id)}" data-syllabus="${esc(t.id)}" ${t.read?"checked":""} aria-label="Mark ${esc(t.topic)} as read"><label for="s-${esc(t.id)}">${esc(t.topic)}<small>${esc(t.subject)}${t.detail?" · "+esc(t.detail):""}</small></label><button class="small-danger" data-delete-topic="${esc(t.id)}" aria-label="Delete topic">Delete</button></div>`).join(""):'<div class="empty">No topics here yet. Add a topic from your syllabus above.</div>';
+}
+$("addTopic").addEventListener("click",()=>{
+ const topic=$("topicName").value.trim();if(!topic){safeStatus("syllabusStatus","Enter a topic first.");return}
+ syllabus.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),subject:$("syllabusSubject").value,topic,detail:$("topicDetail").value.trim(),read:false});
+ $("topicName").value="";$("topicDetail").value="";saveDB();renderSyllabus();safeStatus("syllabusStatus","Topic added to your syllabus.");
+});
+$("syllabusFilter").addEventListener("change",renderSyllabus);
+document.addEventListener("change",e=>{
+ const cb=e.target.closest("input[data-syllabus]");if(cb){const t=syllabus.find(x=>x.id===cb.dataset.syllabus);if(t){t.read=cb.checked;saveDB();renderSyllabus()}}
+});
+document.addEventListener("click",e=>{
+ const del=e.target.closest("[data-delete-topic]");if(del&&!del.dataset.armed){del.dataset.armed="1";del.textContent="Confirm";setTimeout(()=>{delete del.dataset.armed;del.textContent="Delete"},3000)}else if(del){syllabus=syllabus.filter(t=>t.id!==del.dataset.deleteTopic);saveDB();renderSyllabus()}
+ const menu=e.target.closest("[data-menu-go]");if(menu)go(menu.dataset.menuGo);
+});
+document.querySelectorAll("[data-preset]").forEach(btn=>btn.addEventListener("click",()=>{
+ if(timerHandle){clearInterval(timerHandle);timerHandle=null}
+ timerMode=Number(btn.dataset.preset);timerSeconds=timerMode*60;
+ $("timerDisplay").textContent=String(timerMode).padStart(2,"0")+":00";
+ const isFocus=timerMode===25||timerMode===50;
+ $("timerLabel").textContent=(isFocus?"Focus session":"Break")+" · "+timerMode+" minutes";
+ $("timerStart").textContent=isFocus?"Start focus session":"Start break";
+ document.querySelectorAll("[data-preset]").forEach(b=>b.classList.toggle("selected",b===btn));
+}));
+
+document.querySelectorAll(".subject-action").forEach(b=>b.addEventListener("click",()=>{$("timerSubject").value=b.closest(".subject-row").querySelector("b").textContent;go("focus")}));
+function parseSyllabus(text,fallback){
+ const lines=text.split(/\r?\n/).map(l=>l.replace(/\s+/g," ").trim()).filter(Boolean);
+ const marker=/^(\d{1,2}(?:\.\d{1,2})*[.)]?(?= )|\([a-z]{1,4}\)|[a-z]{1,4}[.)](?= )|[•▪●*-])\s*(.+)$/i;
+ const numbered=lines.some(l=>marker.test(l));
+ let subject=fallback,parent="",skip=false;const out=[];
+ for(const line of lines){
+  const h=line.match(/^(?:subject ?: ?)?(biology|chemistry|physics|(?:use of )?english(?: language)?)(?: syllabus)?:?$/i);
+  if(h){const n=h[1].toLowerCase();subject=n.includes("english")?"English":n[0].toUpperCase()+n.slice(1);parent="";skip=false;continue}
+  if(/candidates should be able to|^objectives?:?$/i.test(line)){skip=true;continue}
+  const m=line.match(marker),top=m&&/^\d+[.)]?$/.test(m[1]);
+  if(top)skip=false;
+  if(skip||/^(\d+|page \d+.*|topics?.*(contents?|notes).*)$/i.test(line))continue;
+  if(numbered&&!m){const last=out[out.length-1];if(last&&/^[a-z&(,]/.test(line)){last.topic+=" "+line;if(!last.detail)parent=last.topic}continue}
+  const topic=(m?m[2]:line).replace(/[:;,]+$/,"").trim();
+  if(topic.length<3)continue;
+  out.push({subject,topic,detail:top?"":parent});
+  if(top)parent=topic;
+ }
+ return out;
+}
+const loadScript=src=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>{t.remove();no(new Error("offline"))};document.head.appendChild(t)});
+const CDN="https://cdnjs.cloudflare.com/ajax/libs/";
+async function readPDF(file){
+ if(!window.pdfjsLib)await loadScript(CDN+"pdf.js/3.11.174/pdf.min.js");
+ pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+"pdf.js/3.11.174/pdf.worker.min.js";
+ const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;
+ let out="",cut=Infinity;
+ for(let n=1;n<=pdf.numPages;n++){
+  const items=(await (await pdf.getPage(n)).getTextContent()).items.filter(i=>i.str.trim());
+  const head=items.find(i=>/^\s*OBJECTIVES\s*$/.test(i.str));
+  if(head)cut=head.transform[4]-40;
+  const rows=new Map();
+  items.filter(i=>i.transform[4]<cut).forEach(i=>{const y=Math.round(i.transform[5]/3);if(!rows.has(y))rows.set(y,[]);rows.get(y).push(i)});
+  out+=[...rows].sort((a,b)=>b[0]-a[0]).map(([,v])=>v.sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(" ")).join("\n")+"\n";
+ }
+ return out;
+}
+async function handleSyllabusUpload(file,subjectSelect,statusId){
+ if(!file)return;
+ const name=file.name.toLowerCase();
+ if(!/\.(pdf|docx|txt)$/.test(name)){safeStatus(statusId,"Choose a PDF, DOCX, or TXT file.");return}
+ if(file.size>25*1024*1024){safeStatus(statusId,"Choose a file under 25 MB.");return}
+ safeStatus(statusId,"Reading "+file.name+"…");
+ try{
+  let extracted="";
+  if(name.endsWith(".pdf"))extracted=await readPDF(file);
+  else if(name.endsWith(".docx")){
+   if(!window.mammoth)await loadScript(CDN+"mammoth/1.8.0/mammoth.browser.min.js");
+   extracted=(await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()})).value||"";
+  }else extracted=await file.text();
+  if(!extracted.trim()){safeStatus(statusId,"No selectable text found. Scanned PDFs need OCR; paste topics manually.");return}
+  $("importText").value=extracted.trim();
+  if(subjectSelect)$("importSubject").value=subjectSelect.value;
+  safeStatus(statusId,"File loaded. Open Syllabus and tap “Sort into topics” to import it.");
+ }catch(err){safeStatus(statusId,"Could not read this file. Check your internet or paste the text instead.");}
+}
+$("syllabusFile").addEventListener("change",async e=>{
+ const file=e.target.files&&e.target.files[0];e.target.value="";
+ await handleSyllabusUpload(file,$("importSubject"),"importStatus");
+});
+$("profileSyllabusFile").addEventListener("change",async e=>{
+ const file=e.target.files&&e.target.files[0];e.target.value="";
+ await handleSyllabusUpload(file,$("profileImportSubject"),"profileSyllabusStatus");
+});
+$("openSyllabusFromProfile").addEventListener("click",()=>{
+ go("syllabus");
+ if($("importText").value.trim())safeStatus("importStatus","Your file is ready. Check the extracted text, then tap Sort into topics.");
+});
+let lastImport=[];
+$("importBtn").addEventListener("click",()=>{
+ const key=t=>[t.subject,t.detail,t.topic].join("|").toLowerCase(),seen=new Set(syllabus.map(key));
+ const added=parseSyllabus($("importText").value,$("importSubject").value).filter(t=>!seen.has(key(t))&&seen.add(key(t))).map((t,i)=>({...t,id:Date.now().toString(36)+"-"+i,read:false}));
+ if(!added.length){safeStatus("importStatus","No new topics found.");return}
+ syllabus.push(...added);lastImport=added.map(t=>t.id);$("importText").value="";$("syllabusFilter").value="All subjects";saveDB();renderSyllabus();
+ $("undoImport").classList.remove("hidden");
+ safeStatus("importStatus",added.length+" topics added. Scroll down and tick the ones you have finished.");
+});
+$("undoImport").addEventListener("click",()=>{syllabus=syllabus.filter(t=>!lastImport.includes(t.id));saveDB();renderSyllabus();$("undoImport").classList.add("hidden");safeStatus("importStatus","Import removed.")});
+$("restoreFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value="";
+ const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+ try{
+  const d=JSON.parse(await file.text());
+  if(d.app!=="StudyOS"||!obj(d.records))throw new Error("format");
+  Object.entries(d.records).forEach(([k,v])=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&obj(v))db[k]=v});
+  const have=new Set(syllabus.map(t=>t.id));
+  (Array.isArray(d.syllabus)?d.syllabus:[]).forEach(t=>{if(obj(t)&&typeof t.topic==="string"&&typeof t.id==="string"&&!have.has(t.id))syllabus.push(t)});
+  const p=obj(d.profile)?d.profile:{};
+  profile={examDate:String(p.examDate||profile.examDate||""),name:String(p.name||profile.name),email:String(p.email||profile.email),photo:String(p.photo||"").startsWith("data:image/")?p.photo:profile.photo};
+  const saved=saveDB();refresh();renderProfile();renderSyllabus();
+  safeStatus("appStatus",saved?"Backup restored.":"Backup loaded for now, but it could not be saved.");
+ }catch(err){safeStatus("appStatus","That is not a StudyOS backup file.")}
+});
+const WEEK=[null,["Biology","Chemistry"],["English","Physics"],["Biology","Chemistry"],["Physics","English"],["Chemistry","Biology"],["Physics","English"]];
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const START=new Date(2026,10,30),END=new Date(2027,1,21);
+function renderExtras(){
+ const now=new Date();now.setHours(0,0,0,0);
+ const d=now.getDay(),week=Math.floor(Math.round((now-START)/864e5)/7)+1,on=now>=START&&now<=END;
+ const c=WEEK[d];
+ const clock=new Date(),mins=clock.getHours()*60+clock.getMinutes(),TIMES=[["7:00 PM",1140],["9:10 PM",1270]];
+ let done=20,total=39;
+ for(let x=new Date(2026,11,28);x<=now&&x<=END;x.setDate(x.getDate()+1)){
+  if(!WEEK[x.getDay()])continue;
+  const key=`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`,att=db[key]?.att||{};
+  TIMES.forEach(([,m],n)=>{if(att[n]){done++;total++}else if(x<now||mins>=m)total++});
+ }
+ const pct=Math.round(done/total*100),mine=db[today()]?.att||{};
+ $("todayClass").innerHTML=`<div class="card-head"><b>Class attendance<br>${pct}% · ${done} of ${total}</b><span class="ring" style="--p:${pct}%"></span></div>`+(on&&c?c.map((name,n)=>`<div class="session"><span><b>${TIMES[n][0]}</b> ${name}</span><button class="secondary" data-att="${n}" ${mins<TIMES[n][1]&&!mine[n]?"disabled":""}>${mine[n]?"Attended ✓":mins<TIMES[n][1]?"Not yet":"Mark attended"}</button></div>`).join(""):"<div>No class to mark today.</div>");
+ const left_ms=new Date(2026,11,30,23,59)-clock,h=Math.floor(left_ms/36e5);
+ $("mockCard").innerHTML=left_ms>0?`<div class="mock"><small>${Math.floor(h/24)}D ${h%24}H LEFT</small><h2>First Monthly Mock: Medical Sciences</h2><div>Closes Wed 30 Dec at 11:59 PM. 180 questions, 120 minutes.</div><a href="https://techmedng.com/dashboard/" target="_blank" rel="noopener">Start on TECHMED</a></div>`:"";
+ $("weekList").innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="dayline"><b>${DAYS[i]}${i===d?" (today)":""}</b><span>${WEEK[i]?WEEK[i].join(", then "):"KAIRO CBT drill"}</span></div>`).join("");
+ const subs=["Biology","Chemistry","Physics","English"];
+ $("subjectProgress").innerHTML=subs.map(n=>{const a=syllabus.filter(t=>t.subject===n),k=a.filter(t=>t.read).length,p=a.length?Math.round(k/a.length*100):0;return `<div class="dayline"><span>${n}</span><b>${k}/${a.length} · ${p}%</b></div><div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div>`}).join("");
+ const queues=subs.map(n=>syllabus.filter(t=>t.subject===n&&!t.read)),left=queues.flat().length,mixed=[];
+ for(let i=0;mixed.length<left;i++)queues.forEach(q=>q[i]&&mixed.push(q[i]));
+ const date=profile.examDate||"";$("examDate").value=date;
+ const days=date?Math.round((new Date(date+"T00:00")-now)/864e5):0;
+ const per=days>0&&left?Math.ceil(left/Math.max(1,days-14)):0;
+ $("planSummary").textContent=!syllabus.length?"Add your syllabus in Curriculum first.":!left?"Every topic is ticked. Time to revise and practise.":days<=0?"Enter a future exam date.":`${days} days left, ${left} topics to go: about ${per} a day.`;
+ $("planList").innerHTML=per?mixed.slice(0,per).map((t,i)=>`<div class="syllabus-topic"><input type="checkbox" id="p${i}" data-syllabus="${esc(t.id)}"><label for="p${i}">${esc(t.topic)}<small>${esc(t.subject)}</small></label></div>`).join(""):'<div class="empty">Nothing planned yet.</div>';
+}
+$("examDate").addEventListener("change",e=>{profile.examDate=e.target.value;saveDB();renderExtras()});
+$("todayClass").addEventListener("click",e=>{const b=e.target.closest("[data-att]");if(!b)return;const rec=ensure(today());rec.att={...rec.att,[b.dataset.att]:!rec.att?.[b.dataset.att]};saveDB();renderProgress();renderExtras()});
+
+const closePanels=()=>["drawer","bellPanel"].forEach(i=>$(i).classList.add("hidden"));
+function toggle(id){const open=$(id).classList.contains("hidden");closePanels();if(open)$(id).classList.remove("hidden");scrollTo(0,0)}
+$("drawerBtn").addEventListener("click",()=>{$("dName").textContent=profile.name||"Your name";$("dEmail").textContent=profile.email||"";toggle("drawer")});
+$("bellBtn").addEventListener("click",()=>{const c=WEEK[new Date().getDay()],m=$("mockCard").querySelector("h2");$("bellPanel").innerHTML=`<p><b>Reminders</b></p><p>${c?"Classes today: "+c[0]+" at 7:00 PM, "+c[1]+" at 9:10 PM.":"No subject class today."}</p>${m?"<p>Mock closes Wed 30 Dec at 11:59 PM.</p>":""}`;toggle("bellPanel")});
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{closePanels();go(b.dataset.go)}));
+function setDark(d){document.body.classList.toggle("dark",d);$("themeBtn").textContent=d?"Light theme":"Dark theme";try{localStorage.setItem("studyos-dark",d?"1":"0")}catch(e){}}
+$("themeBtn").addEventListener("click",()=>setDark(!document.body.classList.contains("dark")));
+try{setDark(localStorage.getItem("studyos-dark")==="1")}catch(e){}
+loadDB();refresh();renderProfile();renderSyllabus();go("home");
+if(!welcomeSeen){$("welcomeScreen").classList.add("show")}
+$("beginButton").addEventListener("click",()=>{welcomeSeen=true;saveDB();$("welcomeScreen").classList.remove("show");go("home")});
+</script>
+</body></html>
