@@ -1,2 +1,0 @@
-# StudyOS-
-Learn More 
