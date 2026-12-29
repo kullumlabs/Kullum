@@ -1,10 +1,10 @@
 {
-  "id": "/StudyOS-/",
+  "id": "/Kullum/",
   "name": "Kullum",
   "short_name": "Kullum",
   "description": "Your Personal Learning & Productivity Platform.",
-  "start_url": "/StudyOS-/",
-  "scope": "/StudyOS-/",
+  "start_url": "/Kullum/",
+  "scope": "/Kullum/",
   "display": "standalone",
   "background_color": "#080F1D",
   "theme_color": "#080F1D",
