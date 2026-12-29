@@ -1,756 +1,266 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080F1D">
+<meta name="description" content="Kullum — Your Personal Learning & Productivity Platform.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Kullum — Every Day. A Step Closer.</title>
 <style>
-:root{
- --blue:#5685FF;--blue2:#315FCB;--navy:#A9DFFF;--ink:#F3F7FF;--muted:#A8B7CC;
- --bg:#080F1D;--card:rgba(16,29,49,.78);--line:rgba(169,223,255,.14);--green:#62D9BE;--pale:rgba(86,133,255,.16);
- --shadow:0 16px 42px rgba(0,0,0,.24);--radius:22px;
-}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-.app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-header{background:linear-gradient(145deg,#12365a,#1a446c);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 27px 27px}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:850;letter-spacing:-.6px;font-size:21px}.brand span{color:#c9e1ff}
-.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#ffffff25;border:1px solid #ffffff45;font-weight:800}
-.greeting{margin:23px 0 3px;font-size:13px;color:#d8e8ff}
-h1{font-size:25px;letter-spacing:-.8px;line-height:1.16;margin:0;font-weight:800}
-.header-sub{font-size:13px;color:#d8e8ff;margin:8px 0 0}
-main{padding:0 16px}
-.overview{margin-top:-1px;transform:translateY(-1px)}
-.hero-card{background:#fff;border-radius:20px;padding:17px 17px 16px;box-shadow:var(--shadow);border:1px solid #edf1f7}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.eyebrow{font-size:11px;letter-spacing:.65px;color:var(--muted);font-weight:750;text-transform:uppercase}
-.date-pill{font-size:11px;color:var(--blue);background:var(--pale);padding:7px 10px;border-radius:30px;font-weight:750}
-.big-number{font-size:35px;font-weight:850;letter-spacing:-1.5px;margin:7px 0 0;color:#102b55}
-.progress-track{height:8px;background:#edf1f6;border-radius:30px;overflow:hidden;margin:12px 0 9px}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#12365a,#c9a227);border-radius:30px;transition:width .25s}
-.progress-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
-.metric{background:#fff;border:1px solid #edf1f7;border-radius:17px;padding:14px;box-shadow:var(--shadow)}
-.metric-icon{width:32px;height:32px;border-radius:11px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;font-size:16px;margin-bottom:9px}
-.metric strong{font-size:21px;display:block;letter-spacing:-.5px}.metric small{color:var(--muted);font-size:11px}
-.section-row{display:flex;align-items:center;justify-content:space-between;margin:21px 2px 11px}
-.section-row h2{font-size:16px;margin:0;font-weight:800;letter-spacing:-.2px}
-.link-btn{border:0;background:none;color:var(--blue);font-weight:750;font-size:12px;padding:5px}
-.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.quick{border:1px solid #edf1f7;background:#fff;border-radius:16px;padding:12px 4px 10px;text-align:center;box-shadow:0 4px 14px #16365b08;color:var(--ink)}
-.quick .qicon{width:38px;height:38px;border-radius:13px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;margin:0 auto 8px;font-size:18px}
-.quick span{font-size:10px;font-weight:750;display:block}
-.panel{background:#fff;border:1px solid #edf1f7;border-radius:19px;padding:16px;box-shadow:var(--shadow);margin-bottom:13px}
-.task{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f0f3f7}
-.task:last-child{border-bottom:0;padding-bottom:0}
-.task input{width:19px;height:19px;accent-color:var(--blue);margin:2px 0 0;flex:none}
-.task label{flex:1;font-size:13px;font-weight:700}
-.task small{display:block;color:var(--muted);font-size:11px;font-weight:450;margin-top:3px}
-.task.done label{text-decoration:line-through;color:#8a96a7}
-.tag{font-size:10px;font-weight:800;color:#087b4d;background:#e7f7ef;padding:5px 8px;border-radius:20px;white-space:nowrap}
-.subject-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #f0f3f7}
-.subject-row:last-child{border:0}
-.subject-dot{width:35px;height:35px;border-radius:12px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;font-weight:850}
-.subject-info{flex:1}.subject-info b{font-size:13px;display:block}.subject-info small{font-size:11px;color:var(--muted)}
-.subject-action{font-size:11px;color:var(--blue);font-weight:750}
-.screen{display:none}.screen.active{display:block}
-.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid #e8edf4}
-.nav-btn{border:0;background:none;color:#8793a5;font-size:10px;font-weight:700;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.nav-btn .nav-icon{font-size:19px;line-height:1.1}.nav-btn.active{color:var(--blue)}
-.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:6px}
-input[type=text],input[type=email],input[type=date],input[type=file],select,textarea{width:100%;border:1px solid #e3e9f1;background:#fbfcfe;color:var(--ink);border-radius:12px;padding:12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#80b4f4;box-shadow:0 0 0 3px #e7f1ff}
-textarea{min-height:110px;resize:vertical}
-.primary{width:100%;border:0;background:var(--blue);color:#fff;padding:13px 16px;border-radius:13px;font-weight:800;box-shadow:0 5px 13px #12365a2b}
-.secondary{border:1px solid #dce6f3;background:#f6f9fe;color:var(--blue);padding:11px 13px;border-radius:12px;font-weight:750}
-.button-row{display:flex;gap:9px;flex-wrap:wrap}.button-row button{flex:1}
-.notice{font-size:11px;color:var(--muted);line-height:1.55}
-.dayline{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f3f7;font-size:12px}.dayline:last-child{border:0}
-.empty{color:var(--muted);font-size:12px;padding:14px 0}
-.timer{text-align:center;padding:15px 0}.timer-num{font-size:48px;font-weight:850;letter-spacing:-2px;color:var(--navy)}
-.timer-actions{display:flex;justify-content:center;gap:9px;margin-top:10px}
-.status{font-size:11px;color:var(--green);min-height:17px;margin-top:8px}
-.page-title{font-size:21px;font-weight:850;letter-spacing:-.6px;margin:17px 2px 4px}
-.page-sub{font-size:12px;color:var(--muted);margin:0 2px 16px}
-@media(min-width:520px){body{padding:18px 0}.app{border-radius:25px;overflow:hidden;box-shadow:0 20px 70px #183a6414;min-height:calc(100vh - 36px)}.bottom-nav{bottom:18px;border-radius:0 0 25px 25px}}
+:root{color-scheme:dark;--bg:#080f1d;--surface:#101d31;--surface2:#162740;--blue:#5685ff;--ice:#a9dfff;--white:#f3f7ff;--muted:#9eafc7;--line:rgba(185,211,255,.14);--glass:rgba(18,34,57,.68);--green:#62d9be;--amber:#f4bd65;--coral:#ff777f;--lav:#b6a5ff;--shadow:0 24px 70px rgba(0,0,0,.38);--r:24px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18365d 0,transparent 42%),var(--bg);color:var(--white);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+#app{max-width:520px;margin:auto;min-height:100dvh;position:relative;padding-bottom:calc(88px + env(safe-area-inset-bottom));overflow:hidden}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018)),var(--glass);border:1px solid var(--line);box-shadow:0 12px 36px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.09);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.screen{display:none;padding:18px 18px 26px;animation:rise .28s ease both}.screen.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button{border:0}.primary{background:linear-gradient(135deg,#6b96ff,#3869e8);color:white;padding:14px 18px;border-radius:17px;font-weight:750;box-shadow:0 9px 24px #315fc94a}.secondary{background:rgba(255,255,255,.07);border:1px solid var(--line);padding:12px 15px;border-radius:15px}.quiet{background:transparent;color:var(--muted);padding:10px}.full{width:100%}.eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--ice);font-weight:800}.muted{color:var(--muted)}.small{font-size:12px}.h1{font-size:30px;line-height:1.12;letter-spacing:-1.2px;margin:8px 0}.h2{font-size:21px;letter-spacing:-.5px;margin:0}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.brandrow{display:flex;align-items:center;gap:10px}.brandlogo{width:39px;height:39px;border-radius:13px;object-fit:cover;box-shadow:0 5px 18px #5685ff33}.brandname{font-size:20px;font-weight:850;letter-spacing:-.6px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;position:sticky;top:0;z-index:8;background:linear-gradient(#080f1deF,#080f1d99);backdrop-filter:blur(20px)}.iconbtn{width:42px;height:42px;border-radius:15px;background:rgba(255,255,255,.065);border:1px solid var(--line);display:grid;place-items:center;font-size:19px}.topactions{display:flex;gap:8px}.hero{padding:22px;border-radius:28px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-75px;top:-85px;background:radial-gradient(circle,#5685ff55,transparent 68%);pointer-events:none}.hero h1{font-size:28px;line-height:1.13;letter-spacing:-1px;margin:8px 0}.hero p{color:#bdcbe0;margin:8px 0 18px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{padding:16px;border-radius:21px;text-align:left;min-height:126px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018)),rgba(17,32,53,.78);border:1px solid var(--line);box-shadow:inset 0 1px rgba(255,255,255,.08);transition:transform .18s,border-color .18s}.tile:active{transform:scale(.975)}.tile .ico{font-size:22px}.tile strong{display:block;font-size:14px}.tile small{color:var(--muted);font-size:11px}.widecard{padding:17px;border-radius:22px}.row{display:flex;align-items:center;gap:12px}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{font-size:11px;border-radius:99px;padding:5px 9px;background:#5685ff22;color:#b9ceff;border:1px solid #5685ff35}.progress{height:7px;border-radius:20px;background:#ffffff13;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--blue),var(--ice));border-radius:20px}.bottomnav{position:fixed;z-index:10;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(470px,calc(100% - 28px));padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.035)),rgba(11,23,42,.78);border:1px solid rgba(190,216,255,.22);border-radius:999px;box-shadow:0 16px 42px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.18);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}.navitem{background:transparent;color:#8294ae;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 5px;border-radius:999px;font-size:10px;transition:all .2s ease}.navitem b{font-size:19px;font-weight:500}.navitem.active{color:#fff;background:linear-gradient(135deg,rgba(86,133,255,.42),rgba(86,133,255,.12));border:1px solid rgba(169,223,255,.24);box-shadow:inset 0 1px rgba(255,255,255,.16),0 5px 16px #5685ff22}.drawerback,.modalback{position:fixed;inset:0;background:#020712a8;z-index:20;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(7px)}.drawerback.show,.modalback.show{display:flex}.drawer{width:min(520px,100%);padding:16px 18px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:rgba(14,27,46,.96);border:1px solid var(--line);box-shadow:var(--shadow);animation:rise .2s ease}.handle{width:40px;height:4px;border-radius:8px;background:#ffffff38;margin:0 auto 17px}.draweritem{width:100%;display:flex;align-items:center;gap:13px;padding:14px 10px;background:transparent;border-bottom:1px solid #ffffff0c;text-align:left}.draweritem span{font-size:19px;width:27px}.draweritem strong{font-size:14px}.draweritem small{display:block;color:var(--muted);font-size:11px}.modal{width:min(520px,100%);max-height:88dvh;overflow:auto;padding:18px;border-radius:27px 27px 0 0;background:#101e33;border:1px solid var(--line);box-shadow:var(--shadow);animation:rise .2s ease}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:#c3d0e3;font-weight:650}.field input,.field select,.field textarea{width:100%;background:#091426;border:1px solid #ffffff1b;border-radius:14px;color:white;padding:13px 14px;min-height:46px}.field textarea{min-height:100px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.listrow{padding:13px 0;border-bottom:1px solid #ffffff10}.tag{font-size:10px;color:var(--ice);background:#5685ff1b;padding:4px 7px;border-radius:8px}.authwrap{min-height:calc(100dvh - 80px);display:flex;flex-direction:column;justify-content:center;padding:28px 20px}.authlogo{width:84px;height:84px;object-fit:cover;border-radius:26px;box-shadow:0 12px 38px #5685ff3d;margin-bottom:24px}.authcard{padding:22px;border-radius:26px;margin-top:24px}.timerface{width:230px;height:230px;margin:24px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#24466d,#0c1a2d 66%);border:1px solid #a9dfff35;box-shadow:0 0 0 10px #5685ff0b,0 0 60px #5685ff18,inset 0 2px 18px #ffffff12}.timertext{font-size:43px;font-weight:750;letter-spacing:-2px}.timerlabel{text-align:center;color:var(--muted);font-size:12px}.stat{font-size:24px;font-weight:800;letter-spacing:-.8px}.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:40;background:#e7efff;color:#0a1830;padding:11px 16px;border-radius:13px;font-weight:700;font-size:12px;box-shadow:var(--shadow);display:none;max-width:90%;text-align:center}.toast.show{display:block}.empty{text-align:center;padding:26px 10px;color:var(--muted)}.backline{display:flex;align-items:center;gap:10px;margin-bottom:18px}.backline button{background:transparent;color:var(--ice);font-size:14px;padding:8px 0}.divider{height:1px;background:#ffffff12;margin:15px 0}.choice{padding:13px;border:1px solid var(--line);border-radius:15px;background:#ffffff08;text-align:left}.choice.selected{border-color:#5685ff;background:#5685ff18}.checkrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff0d}.checkrow input{accent-color:var(--blue);width:17px;height:17px}.hide{display:none!important}
+@media(min-width:600px){body{padding:20px 0}.topbar{border-radius:24px 24px 0 0}.bottomnav{bottom:24px;border-radius:999px}.screen{padding-top:24px}}
+.focus-lock{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#1c3b68,#080f1d 65%);text-align:center}.focus-lock.show{display:flex}.focus-lock-inner{width:min(420px,100%)}.focus-lock .timerface{width:250px;height:250px}.cbt-option{display:flex;gap:10px;align-items:flex-start;padding:13px;margin:8px 0;border:1px solid var(--line);border-radius:15px;background:#ffffff08;text-align:left;width:100%}.cbt-option.selected{border-color:var(--blue);background:#5685ff25}.cbt-option .letter{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:9px;background:#ffffff12;font-weight:800}.cbt-review{padding:13px 0;border-bottom:1px solid var(--line)}.cbt-review.correct{border-left:3px solid var(--green);padding-left:10px}.cbt-review.wrong{border-left:3px solid var(--coral);padding-left:10px}
 
-.menu-list{display:grid;gap:9px}
-.menu-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border:1px solid #edf1f7;border-radius:14px;background:#fff;text-align:left;color:var(--ink);font-weight:750;width:100%}
-.menu-item span:last-child{color:var(--muted);font-size:12px}
-.syllabus-topic{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f0f3f7}
-.syllabus-topic:last-child{border:0}
-.syllabus-topic input{width:19px;height:19px;accent-color:var(--blue);margin:2px 0 0}
-.syllabus-topic label{flex:1;font-size:13px;font-weight:700}
-.syllabus-topic small{display:block;color:var(--muted);font-size:11px;font-weight:450;margin-top:3px}
-.syllabus-topic.read label{text-decoration:line-through;color:#8a96a7}
-.topic-count{font-size:11px;color:var(--blue);font-weight:800;background:var(--pale);padding:6px 9px;border-radius:20px}
-.small-danger{border:1px solid #f1dada;background:#fff8f8;color:#b54747;padding:9px 12px;border-radius:11px;font-weight:700;font-size:12px}
-.pomodoro-presets{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:12px 0}
-.pomodoro-presets button{border:1px solid #dce6f3;background:#f6f9fe;color:var(--blue);padding:8px 11px;border-radius:20px;font-size:11px;font-weight:800}
-.pomodoro-presets button.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
-.profile-avatar{width:58px;height:58px;border-radius:19px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center;font-size:22px;font-weight:850}
+/* Kullum v2: functional theme choices and profile photo */
+:root[data-theme="ocean"]{--bg:#071824;--surface:#0c2638;--surface2:#12364a;--blue:#35b8e8;--ice:#a5edff;--glass:rgba(12,43,61,.72)}
+:root[data-theme="violet"]{--bg:#100d22;--surface:#21183a;--surface2:#30224e;--blue:#a58aff;--ice:#d9caff;--glass:rgba(34,25,59,.72)}
+:root[data-theme="emerald"]{--bg:#071b1a;--surface:#102b29;--surface2:#173b37;--blue:#42c7a5;--ice:#a9f2dc;--glass:rgba(15,47,42,.72)}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.theme-option{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);min-width:0}
+.theme-option.selected{border-color:var(--blue);background:rgba(86,133,255,.12)}
+.theme-option small{display:block;color:var(--muted);font-size:11px}
+.theme-check{margin-left:auto;opacity:0;color:var(--ice)}
+.theme-option.selected .theme-check{opacity:1}
+.theme-swatch{width:30px;height:30px;border-radius:50%;flex:0 0 30px;border:2px solid rgba(255,255,255,.3)}
+.swatch-midnight{background:linear-gradient(135deg,#080f1d 50%,#5685ff 50%)}
+.swatch-ocean{background:linear-gradient(135deg,#071824 50%,#35b8e8 50%)}
+.swatch-violet{background:linear-gradient(135deg,#100d22 50%,#a58aff 50%)}
+.swatch-emerald{background:linear-gradient(135deg,#071b1a 50%,#42c7a5 50%)}
+.profile-photo-row{display:flex;align-items:center;gap:15px;margin:14px 0 18px}
+.profile-photo{width:76px;height:76px;border-radius:24px;object-fit:cover;border:1px solid var(--line);background:var(--surface2)}
+.profile-photo-actions{min-width:0}.photo-pick{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:12px;cursor:pointer;font-size:13px}
+.file-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
 
-.welcome-screen{position:fixed;inset:0;z-index:30;background:linear-gradient(145deg,#002244 0%,#12365a 48%,#24527f 100%);color:#fff;display:none;flex-direction:column;justify-content:space-between;padding:calc(30px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));overflow:auto}
-.welcome-screen.show{display:flex}
-.welcome-brand{font-size:23px;font-weight:900;letter-spacing:-.7px}.welcome-brand span{color:#b8dcff}
-.welcome-center{margin:auto 0;padding:40px 0}
-.welcome-avatar{width:94px;height:94px;border-radius:29px;border:3px solid #ffffffa8;object-fit:cover;background:#ffffff25;display:grid;place-items:center;font-size:32px;font-weight:850;margin-bottom:22px;box-shadow:0 10px 30px #003a8b44}
-.welcome-kicker{font-size:11px;letter-spacing:1.5px;color:#c8e3ff;font-weight:800;margin-bottom:12px}
-.welcome-title{font-size:36px;line-height:1.08;letter-spacing:-1.3px;font-weight:900;margin:0 0 12px}
-.welcome-copy{font-size:14px;line-height:1.65;color:#dcecff;max-width:330px}
-.welcome-start{border:0;background:#fff;color:#12365a;border-radius:15px;padding:16px 18px;font-size:15px;font-weight:850;width:100%;box-shadow:0 8px 24px #003c8b44}
-.welcome-footer{font-size:11px;color:#c5e0ff;text-align:center;margin-top:13px}
-.profile-photo-wrap{display:flex;align-items:center;gap:13px}
-.profile-photo{width:64px;height:64px;border-radius:20px;object-fit:cover;background:#eaf2ff;border:2px solid #e0ebfb}
-.fullscreen-timer{position:fixed;inset:0;z-index:50;display:none;background:radial-gradient(circle at 50% 30%,#1a446c,#002244 70%);color:#fff;align-items:center;justify-content:center;padding:25px 22px calc(25px + env(safe-area-inset-bottom));text-align:center}
-.fullscreen-timer.show{display:flex}
-.timer-inner{width:100%;max-width:440px}
-.timer-mark{font-weight:900;font-size:20px;letter-spacing:-.5px;margin-bottom:48px}
-.timer-mark span{color:#b8dcff}
-.timer-phase{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#cbe4ff;font-weight:800}
-.timer-large{font-size:clamp(68px,19vw,104px);font-weight:900;letter-spacing:-5px;line-height:1.15;margin:16px 0}
-.timer-ring{width:min(75vw,290px);height:min(75vw,290px);border:7px solid #ffffff2c;border-top-color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 25px;box-shadow:0 0 45px #002c7140}
-.timer-ring .timer-large{font-size:clamp(55px,15vw,82px);margin:0;letter-spacing:-4px}
-.timer-lock-note{font-size:13px;color:#d7eaff;line-height:1.6;margin:25px auto 0;max-width:310px}
-.timer-subject{font-size:13px;color:#d7eaff;margin-top:8px}
-body.timer-locked{overflow:hidden}
-
-.hidden{display:none!important}
-.task label,.syllabus-topic label{min-width:0;overflow-wrap:anywhere;cursor:pointer}
-button.subject-action{border:0;background:none;padding:10px 6px}
-.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
-button:focus-visible,input:focus-visible{outline:3px solid #80b4f4;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.pick{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.pick:focus-within{outline:3px solid #80b4f4}
-.field label.pick{display:block;text-align:center;font-size:13px;color:var(--blue);cursor:pointer}
-.pick input{font-size:16px}
-h1,#profileDisplayName,#profileDisplayEmail{overflow-wrap:anywhere}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:12px 16px 4px}
-.tabs button{flex:none;border:1px solid #dce6f3;background:#fff;color:var(--navy);border-radius:20px;padding:8px 13px;font-size:12px;font-weight:750}
-body.dark .tabs button.active{background:var(--navy);color:#fff}
-.class-card{background:var(--navy);color:#fff;border-radius:19px;padding:16px;margin:13px 0}
-.class-card div{margin-top:8px;font-size:13px}
-.menu-item{text-decoration:none}
-.brand{display:flex;align-items:center;gap:9px}.brand img{width:40px;height:40px;border-radius:11px}
-.brand span{color:#5685FF}.avatar{background:#c9a227;border-color:#e5c35a}
-header{border-radius:0}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:13px 16px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:visible}
-.tabs button{border:1px solid transparent;border-radius:4px;background:none;font-size:13px;padding:11px}
-body.dark .tabs button.active{background:#fff;border-color:#c9a227;color:var(--navy)}
-.mock{background:#002749;color:#fff;border:2px solid #c9a227;border-radius:22px;padding:20px;margin:13px 0}
-.mock small{color:#e5c35a;font-weight:800;letter-spacing:1.5px}.mock h2{margin:7px 0;font-size:22px}
-.mock a{display:block;text-align:center;background:#c9a227;color:#002749;font-weight:850;padding:13px;border-radius:13px;text-decoration:none;margin-top:14px}
-.ring{width:64px;height:64px;flex:none;border-radius:50%;margin-left:auto;background:conic-gradient(#c9a227 var(--p),#e4e8ee 0);-webkit-mask:radial-gradient(circle,#0000 55%,#000 57%);mask:radial-gradient(circle,#0000 55%,#000 57%)}
-.class-card{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.class-card .session{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px}
-.top-actions{display:flex;align-items:center;gap:10px}.top-actions button{width:42px;height:42px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:18px}
-#splash{position:fixed;inset:0;z-index:99;background:#002749;color:#fff;display:grid;place-content:center;justify-items:center;gap:18px;font-size:30px;animation:bye .4s 1.3s forwards}
-#splash img{width:150px;height:150px;border-radius:34px}#splash span{color:#e5b93c}
-@keyframes bye{to{opacity:0;visibility:hidden}}
-body.dark .drawer{background:#002749;color:#fff;padding:14px 22px}.drawer button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #ffffff22;color:#cdd9e8;padding:14px 0;font-size:15px}
-.who small{display:block;color:#9fb1c8;margin-bottom:8px}.drawer p{font-size:13px}
-footer{margin:28px -16px 0;background:#002749;color:#9fb1c8;padding:24px}footer b{display:block;color:#fff;letter-spacing:4px}body.dark footer em{color:#e5b93c;font-style:normal;font-size:13px}
-footer div{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}footer a{color:#cdd9e8;text-decoration:none;font-size:13px}
-body.dark{--ink:#e8eef8;--muted:#9fb1c8;--bg:#0b1524;--card:#14233a;--line:#263957;--navy:#e8eef8;--blue:#8fb8e8;--pale:#1d3150;background:var(--bg);color:var(--ink);color-scheme:dark}
-body.dark :is(.app,main){background:var(--bg)}
-body.dark :is(.hero-card,.metric,.quick,.panel,.bottom-nav,input,select,textarea,.secondary,.menu-item,.tabs,.tabs button.active,.class-card,.pomodoro-presets button,.welcome-start){background:#14233a;color:#e8eef8;border-color:#263957}
-body.dark .tabs button.active{border-color:#c9a227}
-
-/* KULLUM DESIGN SYSTEM 1.0 — Midnight Sapphire / Electric Blue / Liquid Glass */
-:root{color-scheme:dark;--k-bg:#080F1D;--k-surface:#101D31;--k-elevated:#162740;--k-blue:#5685FF;--k-ice:#A9DFFF;--k-white:#F3F7FF;--k-muted:#A8B7CC;--k-border:rgba(169,223,255,.15);--k-glass:rgba(16,29,49,.68)}
-html,body{background:var(--k-bg)!important;color:var(--k-white)!important}
-body{background-image:radial-gradient(ellipse at 12% -8%,rgba(86,133,255,.16),transparent 38%),radial-gradient(ellipse at 100% 35%,rgba(98,217,190,.055),transparent 34%)}
-.app{background:transparent!important}
-body.dark{--ink:#F3F7FF;--muted:#A8B7CC;--bg:#080F1D;--card:rgba(16,29,49,.78);--line:rgba(169,223,255,.14);--blue:#5685FF;--navy:#A9DFFF;--pale:rgba(86,133,255,.16)}
-header{background:linear-gradient(145deg,rgba(16,29,49,.96),rgba(22,39,64,.88))!important;border:1px solid var(--k-border);border-top:0;border-radius:0 0 28px 28px;box-shadow:0 14px 38px rgba(0,0,0,.18);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%)}
-body.dark :is(.hero-card,.metric,.quick,.panel,.menu-item,.class-card,.mock){background:linear-gradient(145deg,rgba(22,39,64,.82),rgba(16,29,49,.72))!important;color:var(--k-white)!important;border:1px solid var(--k-border)!important;box-shadow:0 12px 32px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.045)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
-.quick .qicon,.metric-icon,.subject-dot,.profile-avatar,.date-pill,.topic-count{background:rgba(86,133,255,.16)!important;color:var(--k-ice)!important}
-body.dark .bottom-nav{background:rgba(8,15,29,.78)!important;border:1px solid var(--k-border)!important;border-bottom:0;backdrop-filter:blur(28px) saturate(180%)!important;-webkit-backdrop-filter:blur(28px) saturate(180%)!important;box-shadow:0 -12px 35px rgba(0,0,0,.2)}
-.nav-btn{color:#8293AD!important}.nav-btn.active{color:var(--k-ice)!important}
-body.dark :is(input[type=text],input[type=email],input[type=date],input[type=file],select,textarea){background:rgba(8,15,29,.62)!important;color:var(--k-white)!important;border:1px solid var(--k-border)!important;border-radius:14px!important}
-input::placeholder,textarea::placeholder{color:#8293AD!important}
-.primary{background:linear-gradient(135deg,#5685FF,#3768E8)!important;color:white!important;border:1px solid rgba(169,223,255,.22);box-shadow:0 8px 22px rgba(48,99,226,.25)!important;border-radius:15px!important}
-body.dark :is(.secondary,.pomodoro-presets button){background:rgba(86,133,255,.10)!important;color:var(--k-ice)!important;border:1px solid var(--k-border)!important;border-radius:13px!important}
-.pomodoro-presets button.selected{background:var(--k-blue)!important;color:white!important}
-.progress-track{background:rgba(169,223,255,.12)!important}.progress-fill{background:linear-gradient(90deg,#5685FF,#62D9BE)!important}
-.tag{background:rgba(98,217,190,.13)!important;color:#62D9BE!important}
-.task,.subject-row,.dayline,.syllabus-topic{border-color:rgba(169,223,255,.10)!important}
-.eyebrow,.page-sub,.notice,.metric small,.subject-info small,.progress-foot{color:var(--k-muted)!important}
-.big-number,.timer-num{color:var(--k-white)!important}
-body.dark .tabs{background:rgba(16,29,49,.66)!important;border:1px solid var(--k-border)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-body.dark .tabs button{color:var(--k-muted)!important}body.dark .tabs button.active{background:rgba(86,133,255,.18)!important;color:var(--k-white)!important;border:1px solid rgba(86,133,255,.45)!important}
-body.dark .drawer{background:rgba(16,29,49,.96)!important;border:1px solid var(--k-border);border-radius:0 0 22px 22px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-body.dark .top-actions button{background:rgba(255,255,255,.08)!important;border:1px solid var(--k-border)!important;border-radius:14px!important}
-.welcome-screen{background:radial-gradient(ellipse at 80% 10%,rgba(86,133,255,.28),transparent 38%),linear-gradient(155deg,#080F1D,#101D31 65%,#162740)!important}
-.welcome-brand span,.timer-mark span{color:var(--k-ice)!important}.welcome-start{background:linear-gradient(135deg,#5685FF,#3768E8)!important;color:white!important;border:1px solid rgba(255,255,255,.2);border-radius:16px!important}
-.fullscreen-timer{background:radial-gradient(circle at 50% 28%,#1b3760,#080F1D 72%)!important}.timer-ring{border-color:rgba(169,223,255,.18)!important;border-top-color:var(--k-ice)!important}
-body.dark footer{background:rgba(8,15,29,.72)!important;border-top:1px solid var(--k-border);color:var(--k-muted)!important}body.dark footer b{color:var(--k-white)!important;letter-spacing:2px!important}body.dark footer em{color:var(--k-ice)!important}
-.small-danger{background:rgba(255,119,127,.10)!important;color:#FF9A9F!important;border-color:rgba(255,119,127,.24)!important}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--k-blue)!important;outline-offset:3px!important}
-@media(prefers-reduced-transparency:reduce){.hero-card,.metric,.quick,.panel,.menu-item,.bottom-nav,header,.tabs,.drawer{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+/* Roadmap feature presentation */
+.coming-tile{position:relative;min-height:112px}
+.coming-label{display:inline-block;margin-top:7px;font-size:9px;letter-spacing:1.2px;font-style:normal;font-weight:800;color:var(--ice);opacity:.9}
+.coming-hero{margin-top:18px;padding:24px;text-align:center}
+.coming-orb{width:62px;height:62px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;font-size:30px;color:var(--ice);background:linear-gradient(145deg,rgba(86,133,255,.28),rgba(169,223,255,.08));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.coming-hero .h2{margin:13px 0 8px}
+.roadmap-list{display:grid;gap:0}
+.roadmap-list>div{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.roadmap-list>div:last-child{border-bottom:0}
+.roadmap-list>div>span{display:grid;gap:4px}
+.roadmap-list small{color:var(--muted);font-size:12px;line-height:1.5}
 
 </style>
 </head>
-<body class="dark">
-
-<div class="welcome-screen" id="welcomeScreen">
- <div class="welcome-brand">Study<span>OS</span></div>
- <div class="welcome-center">
-  <img class="welcome-avatar" id="welcomeAvatar" alt="Your profile picture" style="display:none">
-  <div class="welcome-avatar" id="welcomeInitial">S</div>
-  <div class="welcome-kicker">EVERY DAY. A STEP CLOSER.</div>
-  <h1 class="welcome-title" id="welcomeTitle">Welcome to<br>Kullum.</h1>
-  <p class="welcome-copy" id="welcomeCopy">Your goals start with one focused session. When you're ready, let's begin.</p>
- </div>
- <div><button class="welcome-start" id="beginButton">Begin studying</button><div class="welcome-footer">Small steps. Consistent progress.</div></div>
-</div>
-<div class="fullscreen-timer" id="fullscreenTimer" role="dialog" aria-modal="true" aria-label="Active Pomodoro focus timer">
- <div class="timer-inner">
-  <div class="timer-mark">Study<span>OS</span></div>
-  <div class="timer-phase" id="fullTimerPhase">FOCUS SESSION</div>
-  <div class="timer-ring"><div class="timer-large" id="fullTimerDisplay">25:00</div></div>
-  <div style="font-size:19px;font-weight:850" id="fullTimerTitle">Stay focused.</div>
-  <div class="timer-subject" id="fullTimerSubject">Biology</div>
-  <p class="timer-lock-note">Your focus session is running. The timer will remain on screen until it finishes. Keep going steadily — you can take a proper break afterwards.</p>
- </div>
-</div>
-
-<div class="app">
-<div id="splash"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABgAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD58JptFami6clwjXd1kWyHaFBwZG9M9gO5/D6fWHiGbGkkjbYkeRvRVJP6VN9gvv8Anxuv+/Lf4V0LXpjTybZVgiHRIxtH/wBf8aga7l/vt+dOxPOYZsb4f8uN1/35b/Cmmxvv+fK5/wC/Tf4VtNdy/wB9vzqNrub++fzqXEfP5GMbG9/58rn/AL9N/hTTZXv/AD53P/fpv8K1mu5f7x/Oo2u5f7x/OlylKZlmzvB/y53H/fpv8KhkVo22yIyN6MpBrVa7m67j+dKL5mXy5wJYz1VxkVLRSZik5pM1d1K1SJRcW5JgY4IJyUPp7j0NUT0qGyki8xwpx1rqL0C3ghtE4WFAv1Pc/mTXKyHiup1g/wClv/vGtk9TGexTJx9altbWa6lWOGN5HY4CqCST7Cq4yzBVBJJwABya+pP2ZPhjFaQeHvHl3qEguZ3n2WTW4AQASRjJJzu4J6Vnia/sYcw6NL2k+U+Z7nTJ7Zyt0rQEdQ6Hd+XWrNtptiVVp3wD3nv4bf8ATDGvvrxXpeha9bvaa/oVjqUfI2yR5kA9RuAb8VNfKf7QXws8O+Fc6p4e1y2gDkM2kXVwPtAU/wAUWfmYf7LDPoTXDh8dHEPkldP7jpq4Z0tVqjzltF0mXmOV9oGWa11K2uto7kp8jflTfF3hmx077Cuj6vFrDXMCyusETBomP8DL1z9K9O+EHwZ06/uYbjxneql00S3EWhRTBbkxEZEk38UakchQNx9Vr6i8IaRoegW6Wuh6JYaevAKxRAP+O0Fv++jmsMRiVRqLlk35b3+er/Q0pUfaRd0kfnHdRS28jRTRvG6nDKykEH0IPSqrtX1T+1B8K7W+fxX8QLDWGkvbWa387TktweCsadQd27kNyPWvlOQFWKkEEHBBHSvRpVVUjzI55R5XYuWR8+OS2bpIhX8ex/PFY6Nlc1qaUf8AS0/3hWPCeKJPUqK0NOXpXTawf9Lk/wB41y8h4rpNWObx8/3jW8dzCZs+BYWi12zvHKjdHcND6gon3vzOB7g19XfAy+mufBHw/NxK0kkn2piSevzzV8v2FrPYeINJgmCgLpbgbWBwxDlwcdwzYNfU37PGz/hVXgpioLKLnBxyP3k1eVmcPrWDhr9q/wBzv+ljfBP2OLlp9m333Om+KmtTaLZWNnpTiPVdXvBZ2rSEskXBeSYqePkRSR74rgNc1vwr4G06bxAbeGBtwQTToJbi8uGzh3Y5ZsYLbRxxitv9oFpLGPw74pEbSWujagzXu0ZKQTRmNpPopKk+xNYHjzwHpXxC8KWqxaqIBE/n2t1FiRclcEEdwQa+Lziv7PF0IVm40Wrtrvr+Wjt+DPocHBOjOUEnPpf+uupS8P2fhn4kaXJqlldGe+WUsupRDy721n6hw4+YHpweCOMYr0f4Ma9da/oFzba2Q2taNePp+oMmVSWRAGWYKOBvUqx98185WPgrxZ8OnumPiDUotFmdXuLzQVWR48DAeWBxv2gHqpOK+gfgl4dt9E0291a38TTeIxrjxXZvHVAHCptUrs65HUnniu7K8L7F1HSrqpRfw6ttPz0063+TsYYqt7Tl54cs+umhgfEnTNa1SL4k2OlqYbi5NilrK7bFdgYiQG/MZ6c18ifEexlPiPVLoBVNt9nW5X+Lc6YLeh+ZcE+pHrX3V47vPsWi6/dBC5jnt22r1Y7ouK+N/iPomqaf4v14ara+RHqGjS3MLBgySeXtkBU98MhHrX0+FxNWUpxkrQSjb1s0/wAEjxamHpwlGUd/ev8ANpr8WzzjTD/paf7wrJh6Vpaaf9MQf7QrLi6V1SepUUach4roNWci8c/7RrnZDxW3q7f6W/8AvGuhPUwkjo9FvXu9d0qV5GcjTzCcnOCgZcflj86+sf2eX/4tV4NH+zc/+jJq+N/BbsfEFvHkkYfA+or6O+EHxJ8FaX8M9H0i/wDFVro+q6a0yOtwjcEyuwI+UgqVb+dY4yDdCKiur/IKDtXk32X5npXxW8Ualpmr6N4e03SNM1B9Zjud51C6aGJViVSVJVGzkMeCO1fNnjrUPFXw41S2n0X7LpFpeM5Wys797u0BGMgB0Up1zgH8q9a8da1B420yyuPC/iHw7qur6TdC7sjb3So8h2lXiZCc4dSRkDg4NcxDr/hrXxJp2uraW8iuPP0rV0CSROPZsfgynkV8dm2Jr4ScOeiqlF/ErXd9fu6W07o+gwNGnXUuWfLU6D/hp441PxppE9xc2wt7u0mWKV487HLLkEenHUV6B+z5ObDVPGPhmL5bHT9QiuLZB0h+0R73Qeg3qTj/AGjWbbap4R8K6fZ2XkWiNPGZNM0jSoQZbgt0cIuThiPvsee2QKp+DNbtPAun38viPxF4d0nVtXvGvb17m6V5FJAVI1QHOEUAcjk5rzshws3i61elTcKUlon6r/g/edOY10qEKc5KU1u1/Xoei/ESSMeHvEJmkSOMPblndgqgbouST0r5v/aU8UeHdV1KKHRrr7S+m6LJbTSqpCGSeRQApP3vlyc9K7P4zfEzwTq/wv1nRdP8VWus6tqbwoiW0bdRKjEnKgKoVP5V8x+NppV1y6ty52Hyyw9Sq4H8zX21PCuVLmfRo8B1rVLd0zO0xs3if7wrOiq9pZ/0tP8AeFUITXQ9xGlIeK19Wb/S39yaxpB8uK05XF1ZxXK8tjbJ7MOv+P410X1MBltdzWlylxbvtkQ5Bxn8K0ZvE+p3BxKtoc92j/8Ar1iMeaYxq1UlFWTIlThJ3aNxHvb2QAadZ3E45WFPklPuvPzf8BzXR6X44miiaw8SaZaassChYrXXE3PD7LIw37f9k/hiuEhvJYV8siOWLOfKlQOv4A9PwxU8t/p9y/mXmn3DyYA3R3zdB0Hzq/8AOsJVZ/ajf7v+Aaxpx6Ox3HiT4i6rq08kemwR2097xcR6TnzZ8DADSAb9gAACLwAKx9B0XWr/AFL7HaaZp8F0UaSSKVw0kajHzSc5XJIAzyT2rBh1LSbRvNtdGnMoBAabUXxg9eI1Q/hmmnxNqyKI7OddPgByILFPITPqdvLH3Yk1z1Ktdxaox5X52/S7/I2jTp3993Lt54j1jTLuW08u1R4nKMBH0YHB7+tc7e3U13cvc3D7pHOScYqOaRpHLuck9TUZ5rodScopTdyFThFtxVi5pR/0tD71nxHir8B+zWslw3BxtT3Y9P8AH8KoR8KKyb1LNNuaS3uZLSQsoDo3Doejf4H3pM01hmtpamKL3nWNwMpOIm7pL8pH49DTGii7XMH/AH9X/Gs1481GYQegqOaSK5UaTRR/8/EH/f1f8aaYY/8An4g/7+r/AI1nGD2pBASQqqSScAAcmpcpFKKL5gj/AOfiH/v6v+NNNvH/AM/EP/f1f8aotAVJDAgjggjkU0w+1TzMqxf+zxnrcQf9/V/xpCbKD5nnEp/uR8k/j0FZ/lD0pRGB2pXkx2RJczyXUgLKEjXhEHQf4n3pBQBiihID/9k=" alt="Kullum"><b>Study<span>OS</span></b></div>
-<header>
- <div class="topline"><div class="brand"><img src="icon-192.png" alt="Kullum logo">Kullum</div><div class="top-actions"><button id="bellBtn" aria-label="Reminders">🔔</button><div class="avatar">S</div><button id="drawerBtn" aria-label="Open menu">☰</button></div></div>
- <div class="greeting" id="greeting">YOUR LEARNING JOURNEY</div>
- <h1 id="headerWelcome">Good to see you.<br>Let's make today count.</h1>
- <p class="header-sub">One focused day at a time. Keep your preparation moving.</p>
-</header>
-<div id="drawer" class="drawer hidden">
- <div class="who"><b id="dName"></b><small id="dEmail"></small></div>
- <button data-go="home">Student dashboard</button><button data-go="menu">Profile and settings</button><button data-go="timetable">Timetable</button><button data-go="syllabus">Curriculum</button><button data-go="planner">Planner</button><button data-go="practice">Classes and books</button>
- <button id="themeBtn">Dark theme</button>
-</div>
-<div id="bellPanel" class="drawer hidden"></div>
-<div class="tabs"><button data-screen="home">Overview</button><button data-screen="timetable">Timetable</button><button data-screen="progress">Progress</button><button data-screen="syllabus">Curriculum</button><button data-screen="planner">Planner</button><button data-screen="practice">Classes &amp; books</button><button data-screen="notes">Notes</button><button data-screen="menu">Profile</button></div>
-<main>
- <section id="home" class="screen active">
-  <div id="mockCard"></div>
-  <div class="overview">
-   <div class="hero-card">
-    <div class="card-head"><span class="eyebrow">Today's study progress</span><span class="date-pill" id="todayDate"></span></div>
-    <div class="big-number" id="percent">0%</div>
-    <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
-    <div class="progress-foot"><span id="taskCount">0 of 12 tasks completed</span><span id="progressMessage">Ready when you are</span></div>
+<body>
+<div id="app">
+ <header class="topbar">
+  <div class="brandrow"><img class="brandlogo" src="icon-192.png" alt="Kullum logo"><span class="brandname">Kullum</span></div>
+  <div class="topactions"><button class="iconbtn" aria-label="Notifications" onclick="toast('You’re all caught up.')">♧</button></div>
+ </header>
+ <main>
+  <section id="welcome" class="screen active">
+   <div class="authwrap">
+    <img class="authlogo" src="icon-512.png" alt="Kullum">
+    <div class="eyebrow">Every Day. A Step Closer.</div>
+    <h1 class="h1" style="font-size:38px;margin-top:13px">Welcome to<br>Kullum.</h1>
+    <p class="muted">Your journey begins here. A calmer, smarter way to learn, prepare and make progress.</p>
+    <button class="primary full" style="margin-top:22px" onclick="beginKullum()">Begin <span style="float:right">→</span></button>
+    <p class="small muted" style="text-align:center;margin-top:18px">Learn with purpose. Progress with confidence.</p>
    </div>
-  </div>
-  <div class="class-card" id="todayClass"></div>
-  <div class="metrics">
-   <div class="metric"><div class="metric-icon">◷</div><strong id="hoursTotal">0h</strong><small>Independent study logged today</small></div>
-   <div class="metric"><div class="metric-icon">▦</div><strong id="daysTotal">0</strong><small>Days with recorded activity</small></div>
-  </div>
-  <div class="section-row"><h2>Quick actions</h2></div>
-  <div class="quick-grid">
-   <button class="quick" data-go="plan"><div class="qicon">☑</div><span>Daily plan</span></button>
-   <button class="quick" data-go="focus"><div class="qicon">◷</div><span>Focus timer</span></button>
-   <button class="quick" data-go="progress"><div class="qicon">▥</div><span>My progress</span></button>
-   <button class="quick" data-go="notes"><div class="qicon">✎</div><span>My notes</span></button>
-  </div>
-  <div class="section-row"><h2>Today's priorities</h2><button class="link-btn" data-go="plan">View plan</button></div>
-  <div class="panel" id="homeTasks"></div>
-  <div class="section-row"><h2>Study subjects</h2></div>
-  <div class="panel">
-   <div class="subject-row"><div class="subject-dot">B</div><div class="subject-info"><b>Biology</b><small>Understand concepts, then practise questions</small></div><button class="subject-action">Study</button></div>
-   <div class="subject-row"><div class="subject-dot">C</div><div class="subject-info"><b>Chemistry</b><small>Build foundations and solve problems</small></div><button class="subject-action">Study</button></div>
-   <div class="subject-row"><div class="subject-dot">P</div><div class="subject-info"><b>Physics</b><small>Learn formulas and apply them</small></div><button class="subject-action">Study</button></div>
-   <div class="subject-row"><div class="subject-dot">E</div><div class="subject-info"><b>English</b><small>Comprehension, lexis and grammar</small></div><button class="subject-action">Study</button></div>
-  </div>
- </section>
-
- <section id="plan" class="screen">
-  <h2 class="page-title">Daily study plan</h2><p class="page-sub">Tick a task only after you have actually completed it.</p>
-  <div class="panel">
-   <div class="field"><label for="datePicker">Choose date</label><input type="date" id="datePicker"></div>
-   <div class="card-head"><b style="font-size:14px">Independent study</b><span class="tag">Your own study time</span></div>
-   <div id="tasks"></div>
-  </div>
-  <div class="panel">
-   <div class="card-head"><b style="font-size:14px">TechMed JAMB class</b><span class="tag">7 PM – 11:10 PM</span></div>
-   <div id="techTasks"></div>
-  </div>
-  <div class="panel">
-   <b style="font-size:14px">Daily discipline</b>
-   <div id="disciplineTasks"></div>
-  </div>
-  <div class="panel">
-   <b style="font-size:14px">Today's focus</b>
-   <div class="field"><label for="focusText">Main topic or target</label><input type="text" id="focusText" placeholder="e.g. Organic chemistry — alkanes"></div>
-   <div class="field"><label for="hours">Independent study time</label><select id="hours"><option value="">Choose time...</option><option value="0.5">30 minutes</option><option value="1">1 hour</option><option value="1.5">1 hour 30 minutes</option><option value="2">2 hours</option><option value="2.5">2 hours 30 minutes</option><option value="3">3 hours</option><option value="4">4 hours</option></select></div>
-   <button class="primary" id="saveFocus">Save today's focus</button><div class="status" id="planStatus" aria-live="polite"></div>
-  </div>
- </section>
-
- <section id="focus" class="screen">
-  <h2 class="page-title">Focus session</h2><p class="page-sub">A quiet block of work. Keep your phone distractions away.</p>
-  <div class="panel">
-   <div class="timer"><div class="eyebrow">POMODORO TIMER</div><div class="timer-num" id="timerDisplay">25:00</div><div class="notice" id="timerLabel">Focus session · 25 minutes</div><div class="pomodoro-presets"><button class="selected" data-preset="25">25 min focus</button><button data-preset="5">5 min break</button><button data-preset="15">15 min break</button><button data-preset="50">50 min focus</button></div>
-    <div class="timer-actions"><button class="primary" id="timerStart">Start focus session</button></div>
+  </section>
+  <section id="home" class="screen">
+   <div class="between" style="margin:7px 0 18px"><div><div class="eyebrow" id="greeting">YOUR LEARNING SPACE</div><h1 class="h1" id="welcomeName">Good to see you.</h1><p class="muted small">Make today count, one step at a time.</p></div><div class="pill" id="categoryPill">Exam preparation</div></div>
+   <div class="hero glass"><div class="eyebrow">Your daily momentum</div><h1>Small steps.<br>Real progress.</h1><p>Keep your goals close and your next study session simple.</p><div class="between"><div><div class="stat" id="todayFocus">0 min</div><small class="muted">Focused today</small></div><button class="primary" onclick="go('focus')">Start focusing →</button></div></div>
+   <div class="sectionhead"><h2 class="h2">Your workspace</h2><span class="small muted">Made for your goals</span></div>
+   <div class="grid2">
+    <button class="tile" onclick="go('syllabus')"><span class="ico">▤</span><span><strong>Syllabus & Curriculum</strong><small>Track topics and coverage</small></span></button>
+    <button class="tile" onclick="go('timetable')"><span class="ico">▦</span><span><strong>Personal Timetable</strong><small>Plan your study sessions</small></span></button>
+    <button class="tile" onclick="go('focus')"><span class="ico">◷</span><span><strong>Pomodoro Focus</strong><small>Build focused study time</small></span></button>
+    <button class="tile" onclick="go('cbt')"><span class="ico">✎</span><span><strong>CBT Practice</strong><small>Practise under exam time</small></span></button>
+    <button class="tile" onclick="go('notes')"><span class="ico">▧</span><span><strong>Notes & Flashcards</strong><small>Capture and recall ideas</small></span></button>
+    <button class="tile" onclick="go('grades')"><span class="ico">◈</span><span><strong>GPA / CGPA Calculator</strong><small>Track academic performance</small></span></button>
    </div>
-   <div class="field"><label for="timerSubject">What are you studying?</label><select id="timerSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option><option>JAMB past questions</option></select></div>
-   <p class="notice">Pomodoro idea: focus for 25 minutes, then take a 5-minute break. After four focus rounds, take a longer break. You can choose a different timer above. Protect your sleep; do not use this to extend study late into the night.</p>
-  </div>
- </section>
-
- <section id="progress" class="screen">
-  <h2 class="page-title">My progress</h2><p class="page-sub">Your recorded work, not guesses. Empty days are not counted.</p>
-  <div class="metrics">
-   <div class="metric"><div class="metric-icon">▦</div><strong id="trackedDays">0</strong><small>Days tracked</small></div>
-   <div class="metric"><div class="metric-icon">✓</div><strong id="average">0%</strong><small>Average task completion</small></div>
-  </div>
-  <div class="panel"><b style="font-size:14px">Curriculum by subject</b><div id="subjectProgress"></div></div>
-  <div class="panel"><b style="font-size:14px">Study history</b><div id="historyList"></div></div>
-  <div class="panel"><b style="font-size:14px">Backup your progress</b><p class="notice">Your data is stored in this browser on this device. Export a backup regularly, especially before clearing browser data.</p><div class="button-row"><button class="secondary" id="exportBtn">Export backup</button><button class="secondary" id="resetBtn">Reset selected day</button></div><div class="field"><label class="pick secondary">Restore a backup<input type="file" id="restoreFile" accept=".json,application/json"></label></div><div class="status" id="appStatus" aria-live="polite"></div><textarea id="exportFallback" class="hidden" readonly aria-label="Backup data"></textarea></div>
- </section>
-
- <section id="notes" class="screen">
-  <h2 class="page-title">Study notes</h2><p class="page-sub">Record what you learned and what needs another look.</p>
-  <div class="panel">
-   <div class="field"><label for="notesText">Daily reflection</label><textarea id="notesText" placeholder="What did you understand today? What confused you? What will you revise?"></textarea></div>
-   <button class="primary" id="saveNotes">Save reflection</button><div class="status" id="notesStatus" aria-live="polite"></div>
-  </div>
- </section>
-
- <section id="syllabus" class="screen">
-  <h2 class="page-title">My syllabus</h2><p class="page-sub">Add topics from your JAMB syllabus and tick each one when you have studied it.</p>
-  <div class="panel">
-   <b style="font-size:14px">Upload your syllabus</b>
-   <p class="notice">Pick a PDF, Word (.docx) or text file, or paste the text below. PDF and Word need internet. Check the text, delete anything that is not a topic, then sort it.</p>
-   <div class="field"><label class="pick secondary">Choose syllabus file<input type="file" id="syllabusFile" accept=".pdf,.docx,.txt"></label></div>
-   <div class="field"><label for="importSubject">Subject (used when the text does not name one)</label><select id="importSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option></select></div>
-   <div class="field"><label for="importText">Syllabus text</label><textarea id="importText" placeholder="1. Cell structure&#10;(a) Cell organelles&#10;2. Nutrition"></textarea></div>
-   <div class="button-row"><button class="primary" id="importBtn">Sort into topics</button><button class="secondary hidden" id="undoImport">Undo</button></div>
-   <div class="status" id="importStatus" aria-live="polite"></div>
-  </div>
-  <div class="panel">
-   <div class="field"><label for="syllabusSubject">Subject</label><select id="syllabusSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option></select></div>
-   <div class="field"><label for="topicName">Topic</label><input type="text" id="topicName" placeholder="e.g. Cell structure and organisation"></div>
-   <div class="field"><label for="topicDetail">Optional note / subtopic</label><input type="text" id="topicDetail" placeholder="e.g. Organelles and their functions"></div>
-   <button class="primary" id="addTopic">Add syllabus topic</button><div class="status" id="syllabusStatus" aria-live="polite"></div>
-  </div>
-  <div class="panel">
-   <div class="card-head"><b style="font-size:14px">Your syllabus progress</b><span class="topic-count" id="syllabusOverall">0 / 0 read</span></div>
-   <div class="progress-track"><div class="progress-fill" id="syllabusBar"></div></div>
-   <div class="progress-foot"><span id="syllabusPercent">0% completed</span><span>All subjects</span></div>
-  </div>
-  <div class="panel">
-   <div class="field"><label for="syllabusFilter">Show subject</label><select id="syllabusFilter"><option>All subjects</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option></select></div>
-   <div id="syllabusList"></div>
-  </div>
- </section>
-
- <section id="timetable" class="screen">
-  <h2 class="page-title">Class timetable</h2><p class="page-sub">Session A 7:00–9:00 PM, break 10 minutes, Session B 9:10–11:10 PM.</p>
-  <div class="panel" id="weekList"></div>
- </section>
- <section id="planner" class="screen">
-  <h2 class="page-title">Study planner</h2><p class="page-sub">Shares your unfinished topics across the days left, keeping the last 14 days for revision.</p>
-  <div class="panel"><div class="field"><label for="examDate">Your UTME date (a guess is fine)</label><input type="date" id="examDate"></div><p class="notice" id="planSummary"></p></div>
-  <div class="panel"><b style="font-size:14px">Study these next</b><div id="planList"></div></div>
- </section>
- <section id="practice" class="screen">
-  <h2 class="page-title">Practice</h2><p class="page-sub">These open TECHMED's own sites.</p>
-  <div class="panel menu-list">
-   <a class="menu-item" href="https://kairo.techmedng.com" target="_blank" rel="noopener"><span>KAIRO CBT practice</span><span>Open ›</span></a>
-   <a class="menu-item" href="https://techmedng.com/quizzes" target="_blank" rel="noopener"><span>Quizzes</span><span>Open ›</span></a>
-   <a class="menu-item" href="https://techmedng.com/dashboard/" target="_blank" rel="noopener"><span>TECHMED dashboard and classrooms</span><span>Open ›</span></a>
-   <a class="menu-item" href="https://techmedng.com/resources?view=bookshelf" target="_blank" rel="noopener"><span>Bookshelf</span><span>Open ›</span></a>
-  </div>
- </section>
-
- <section id="menu" class="screen">
-  <h2 class="page-title">Menu & profile</h2><p class="page-sub">Manage your Kullum profile and app preferences.</p>
-  <div class="panel">
-   <div class="profile-photo-wrap">
-    <img class="profile-photo" id="profilePhotoPreview" alt="Profile picture" style="display:none">
-    <div class="profile-avatar" id="profileInitial">S</div>
-    <div><b id="profileDisplayName">Student</b><div class="notice" id="profileDisplayEmail">Add your email address</div></div>
+   <div class="sectionhead"><h2 class="h2">Coming to Kullum</h2><span class="small muted">On the roadmap</span></div>
+   <div class="grid2">
+    <button class="tile coming-tile" onclick="go('kullumAI')"><span class="ico">✦</span><span><strong>Kullum AI</strong><small>Your future AI learning companion</small><em class="coming-label">COMING SOON</em></span></button>
+    <button class="tile coming-tile" onclick="go('community')"><span class="ico">◎</span><span><strong>Student Community</strong><small>Connect and chat with other learners</small><em class="coming-label">COMING SOON</em></span></button>
    </div>
-   <div class="field"><label class="pick secondary">Choose profile picture<input type="file" id="profilePhoto" accept="image/*"></label><div class="status" id="photoStatus" aria-live="polite"></div><p class="notice">It stays in this browser on this device.</p></div>
-  </div>
-  <div class="section-row"><h2>Your JAMB syllabus</h2></div>
-  <div class="panel">
-   <p class="notice">Upload a PDF, Word (.docx), or text syllabus here. Kullum extracts the text for your Syllabus page.</p>
-   <div class="field"><label class="pick secondary">Upload syllabus file<input type="file" id="profileSyllabusFile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"></label></div>
-   <div class="field"><label for="profileImportSubject">Default subject</label><select id="profileImportSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option></select></div>
-   <div class="status" id="profileSyllabusStatus" aria-live="polite"></div>
-   <button class="secondary" type="button" id="openSyllabusFromProfile">View imported topics</button>
-  </div>
-  <div class="section-row"><h2>Personal information</h2></div>
-  <div class="panel">
-   <div class="field"><label for="profileName">Your name</label><input type="text" id="profileName" placeholder="Enter your name"></div>
-   <div class="field"><label for="profileEmail">Email address</label><input type="email" id="profileEmail" placeholder="you@example.com"></div>
-   <button class="primary" id="saveProfile">Save profile</button><div class="status" id="profileStatus" aria-live="polite"></div>
-   <p class="notice">Your profile details are saved only in this browser. They are not sent to a server.</p>
-  </div>
-  <div class="section-row"><h2>App menu</h2></div>
-  <div class="panel menu-list">
-   <button class="menu-item" data-menu-go="home"><span>⌂ &nbsp; Dashboard</span><span>Open ›</span></button>
-   <button class="menu-item" data-menu-go="plan"><span>☑ &nbsp; Daily study plan</span><span>Open ›</span></button>
-   <button class="menu-item" data-menu-go="syllabus"><span>▤ &nbsp; JAMB syllabus</span><span>Open ›</span></button>
-   <button class="menu-item" data-menu-go="focus"><span>◷ &nbsp; Pomodoro timer</span><span>Open ›</span></button>
-   <button class="menu-item" data-menu-go="progress"><span>▥ &nbsp; Progress & backup</span><span>Open ›</span></button>
-  </div>
- </section>
-
-<footer><b>KULLUM</b><em>One focused day at a time.</em>
- <div><a href="https://kairo.techmedng.com" target="_blank" rel="noopener">KAIRO (free CBT)</a><a href="https://techmedng.com/quizzes" target="_blank" rel="noopener">Quizzes</a><a href="https://techmedng.com/dashboard/" target="_blank" rel="noopener">TECHMED dashboard</a><a href="https://techmedng.com/resources?view=bookshelf" target="_blank" rel="noopener">Study books</a></div></footer>
-</main>
-<nav class="bottom-nav" aria-label="Main navigation">
- <button class="nav-btn active" data-screen="home"><span class="nav-icon">⌂</span>Home</button>
- <button class="nav-btn" data-screen="plan"><span class="nav-icon">☑</span>Plan</button>
- <button class="nav-btn" data-screen="syllabus"><span class="nav-icon">▤</span>Syllabus</button>
- <button class="nav-btn" data-screen="progress"><span class="nav-icon">▥</span>Progress</button>
- <button class="nav-btn" data-screen="menu"><span class="nav-icon">☰</span>Menu</button>
-</nav>
+   <div class="sectionhead"><h2 class="h2">More tools</h2><button class="quiet small" onclick="openDrawer()">View all →</button></div>
+   <div class="widecard glass"><div class="between"><div><b>Exam countdown</b><p class="small muted" style="margin:4px 0">Set a target date and keep it in view.</p></div><span style="font-size:24px">⌛</span></div><button class="secondary full" style="margin-top:10px" onclick="openModal('countdown')">Set exam date</button></div>
+   <div class="sectionhead"><h2 class="h2">Today’s plan</h2><button class="quiet small" onclick="go('timetable')">Open timetable →</button></div><div id="todayList" class="widecard glass"><div class="empty">Your day is open. Add a study session to get started.</div></div>
+  </section>
+  <section id="timetable" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div><div class="eyebrow">PLAN YOUR TIME</div><h1 class="h1">Personal timetable</h1><p class="muted">Build a weekly routine that works around your real life.</p>
+   <div class="widecard glass"><div class="between"><div><b>Weekly schedule</b><div class="small muted">Your study sessions</div></div><button class="primary" onclick="openModal('session')">＋ Add session</button></div><div id="sessionList" style="margin-top:12px"></div></div>
+   <div class="sectionhead"><h2 class="h2">Planning tip</h2></div><div class="widecard glass small muted">Schedule realistic sessions, leave room for breaks, and protect time for sleep. A timetable should support your learning—not punish you.</div>
+  </section>
+  <section id="syllabus" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div><div class="eyebrow">KNOW WHAT TO COVER</div><h1 class="h1">Syllabus & curriculum</h1><p class="muted">Organise subjects, topics and revision progress.</p>
+   <div class="widecard glass"><div class="between"><b>My subjects</b><button class="primary" onclick="openModal('subject')">＋ Add subject</button></div><div id="subjectList"></div></div>
+   <div class="sectionhead"><h2 class="h2">How to use your syllabus</h2></div><div class="widecard glass small muted">Add a subject, then add topics exactly as they appear in your official syllabus. Mark a topic as studied or needing revision. Imported PDFs should be checked against the original before publishing or relying on extracted topics.</div>
+  </section>
+  <section id="focus" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div><div class="eyebrow" style="text-align:center">KULLUM FOCUS</div><h1 class="h1" style="text-align:center">One thing at a time.</h1>
+   <div class="timerface"><div><div class="timertext" id="timerDisplay">25:00</div><div class="timerlabel" id="timerMode">FOCUS SESSION</div></div></div>
+   <div class="between" style="justify-content:center;gap:9px"><button class="secondary" onclick="setTimer(25,'Focus')">25 min</button><button class="secondary" onclick="setTimer(45,'Focus')">45 min</button><button class="secondary" onclick="setTimer(5,'Short break')">5 min break</button></div>
+   <div class="row" style="justify-content:center;margin:20px 0"><button class="primary" id="timerToggle" onclick="toggleTimer()">Start focus</button><button class="secondary" onclick="resetTimer()">Reset</button></div>
+   <div class="widecard glass between"><div><b>Today's focus</b><div class="small muted">Completed focus minutes</div></div><div class="stat" id="focusTotal">0 min</div></div>
+  </section>
+  <section id="cbt" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div><div class="eyebrow">EXAM READINESS</div><h1 class="h1">CBT practice</h1><p class="muted">Build a question bank, practise under time, then review every answer.</p>
+   <div class="grid2"><button class="tile" onclick="showCbtPanel('manual')"><span class="ico">＋</span><span><strong>Add question</strong><small>Create questions manually</small></span></button><button class="tile" onclick="$('questionFile').click()"><span class="ico">⇧</span><span><strong>Upload bank</strong><small>Import JSON, CSV or TXT</small></span></button></div>
+   <input id="questionFile" class="hide" type="file" accept=".json,.csv,.txt" onchange="importQuestionBank(this)">
+   <div id="manualQuestionPanel" class="widecard glass hide" style="margin-top:14px"><div class="between"><b>New CBT question</b><button class="quiet" onclick="showCbtPanel('')">Close</button></div>
+    <div class="field"><label>Subject</label><select id="qSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option><option>General</option></select></div>
+    <div class="field"><label>Question</label><textarea id="qText" placeholder="Enter the question"></textarea></div>
+    <div class="field"><label>Option A</label><input id="qA" placeholder="Option A"></div><div class="field"><label>Option B</label><input id="qB" placeholder="Option B"></div><div class="field"><label>Option C</label><input id="qC" placeholder="Option C"></div><div class="field"><label>Option D</label><input id="qD" placeholder="Option D"></div>
+    <div class="field"><label>Correct answer</label><select id="qAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div><div class="field"><label>Explanation (optional)</label><textarea id="qExplanation" placeholder="Why is this the correct answer?"></textarea></div><button class="primary full" onclick="addManualQuestion()">Save question</button>
+   </div>
+   <div class="widecard glass" style="margin-top:14px"><div class="between"><div><b>Question bank</b><div class="small muted" id="questionCount">0 questions saved</div></div><button class="quiet small" onclick="downloadQuestionTemplate()">Get template</button></div><div class="field"><label>Practice subject</label><select id="cbtSubject"><option value="All">All subjects</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option><option>General</option></select></div><div class="field"><label>Questions in this practice</label><input id="cbtCount" type="number" min="1" max="200" value="20"></div><div class="field"><label>Time limit (minutes)</label><input id="cbtDuration" type="number" min="1" max="240" value="30"></div><button class="primary full" onclick="startCBT()">Start practice session →</button><div id="questionBankList" class="small muted" style="margin-top:12px"></div></div>
+   <div id="cbtRunner" class="widecard glass hide" style="margin-top:14px"><div class="between"><span class="pill" id="cbtProgress">Question 1</span><b class="stat" id="cbtClock">30:00</b></div><div class="progress" style="margin:12px 0"><span id="cbtBar" style="width:0%"></span></div><div id="cbtQuestion" style="font-size:17px;font-weight:750;margin:18px 0"></div><div id="cbtOptions"></div><div class="between" style="margin-top:18px"><button class="secondary" onclick="cbtMove(-1)">← Previous</button><button class="primary" onclick="cbtMove(1)">Next →</button></div><button class="quiet full" style="margin-top:8px" onclick="finishCBT()">Submit practice</button></div>
+   <div id="cbtResult" class="widecard glass hide" style="margin-top:14px"></div>
+   <div class="sectionhead"><h2 class="h2">Practice history</h2></div><div id="mockList" class="widecard glass"><div class="empty">Your completed practice sessions will appear here.</div></div>
+  </section>
+  <section id="notes" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div><div class="eyebrow">CAPTURE & REMEMBER</div><h1 class="h1">Notes & flashcards</h1><p class="muted">Turn what you learn into material you can revisit.</p>
+   <div class="between"><b>My notes</b><button class="primary" onclick="openModal('note')">＋ New note</button></div><div id="noteList" class="widecard glass" style="margin-top:12px"></div>
+   <div class="sectionhead"><h2 class="h2">Active recall</h2></div><div class="widecard glass"><p class="small muted">Create short question-and-answer flashcards and test yourself without looking at your notes. Spaced repetition helps you revisit difficult material over time.</p><button class="secondary full" onclick="openModal('flashcard')">＋ Create flashcard</button><div id="flashList"></div></div>
+  </section>
+  <section id="grades" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div><div class="eyebrow">ACADEMIC PERFORMANCE</div><h1 class="h1">GPA & CGPA calculator</h1><p class="muted">Calculate semester GPA and cumulative GPA using your institution’s grading scale.</p>
+   <div class="widecard glass"><div class="formgrid"><div class="field"><label>Grading scale</label><select id="gradeScale"><option value="5">5.0 scale</option><option value="4">4.0 scale</option></select></div><div class="field"><label>Semester</label><input id="semesterName" placeholder="e.g. 1st semester"></div></div><div id="courseRows"></div><button class="secondary full" onclick="addCourseRow()">＋ Add course</button><button class="primary full" style="margin-top:12px" onclick="calculateGPA()">Calculate GPA</button><div id="gpaResult" class="hide" style="margin-top:16px"></div></div>
+   <div class="sectionhead"><h2 class="h2">CGPA guide</h2></div><div class="widecard glass small muted">Add courses from the current semester to calculate GPA. To calculate cumulative GPA accurately, enter your previous cumulative total quality points and total credit units in the CGPA section below.</div>
+   <div class="widecard glass" style="margin-top:12px"><b>Previous academic record</b><div class="formgrid"><div class="field"><label>Previous quality points</label><input id="prevQP" type="number" min="0" step=".01" placeholder="e.g. 68"></div><div class="field"><label>Previous credit units</label><input id="prevCU" type="number" min="0" step=".5" placeholder="e.g. 18"></div></div><button class="secondary full" onclick="calculateCGPA()">Calculate cumulative GPA</button><div id="cgpaResult" class="hide" style="margin-top:12px"></div></div>
+  </section>
+  <section id="mistakes" class="screen">
+   <div class="backline"><button onclick="go('cbt')">← CBT practice</button></div><div class="eyebrow">LEARN FROM ERRORS</div><h1 class="h1">Mistake notebook</h1><p class="muted">Record tricky questions, misconceptions and topics to revisit.</p><button class="primary" onclick="openModal('mistake')">＋ Add a mistake</button><div id="mistakeList" class="widecard glass" style="margin-top:14px"></div>
+  </section>
+  <section id="countdown" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div><div class="eyebrow">STAY ON TRACK</div><h1 class="h1">Exam countdown</h1><div class="widecard glass"><div class="stat" id="countdownValue">No date set</div><p class="muted small" id="countdownLabel">Choose an examination date.</p><button class="secondary full" onclick="openModal('countdown')">Set or change date</button></div>
+  </section>
+  <section id="resources" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div><div class="eyebrow">YOUR STUDY LIBRARY</div><h1 class="h1">Resources</h1><p class="muted">Keep useful learning materials organised in one place.</p><div class="widecard glass"><b>Resource library</b><p class="small muted">Add links, textbook references, document titles and revision resources. Files can be attached in a future storage-enabled release.</p><button class="primary" onclick="openModal('resource')">＋ Add resource</button><div id="resourceList"></div></div>
+  </section>
+  <section id="analytics" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div><div class="eyebrow">SEE YOUR PROGRESS</div><h1 class="h1">Progress & analytics</h1><div class="grid2"><div class="widecard glass"><div class="stat" id="analyticsFocus">0</div><small class="muted">Focus minutes</small></div><div class="widecard glass"><div class="stat" id="analyticsTopics">0</div><small class="muted">Topics completed</small></div></div><div class="sectionhead"><h2 class="h2">A better study loop</h2></div><div class="widecard glass small muted">Plan your learning, practise retrieval, review mistakes, and use your progress to decide what needs attention next. Progress is personal; consistency matters more than a perfect streak.</div></section>
+  <section id="kullumAI" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div>
+   <div class="eyebrow">YOUR LEARNING COMPANION</div><h1 class="h1">Kullum AI</h1>
+   <p class="muted">An intelligent study companion is part of the Kullum roadmap.</p>
+   <div class="coming-hero glass"><div class="coming-orb">✦</div><span class="coming-label">COMING SOON</span><h2 class="h2">A smarter way to learn.</h2><p class="small muted">When available, Kullum AI is planned to help explain difficult topics, summarise your notes, generate practice questions and support your study planning.</p></div>
+   <div class="sectionhead"><h2 class="h2">Planned capabilities</h2></div>
+   <div class="widecard glass roadmap-list"><div>✦ <span><b>AI Tutor</b><small>Understand difficult concepts with guided explanations.</small></span></div><div>▤ <span><b>Notes Assistant</b><small>Summarise and organise your learning materials.</small></span></div><div>✎ <span><b>Quiz Generator</b><small>Create revision questions from your notes.</small></span></div><div>◷ <span><b>Study Planner</b><small>Get help organising your revision sessions.</small></span></div></div>
+   <p class="tiny muted">This feature is not connected to an AI service yet. No AI chat is available in this version.</p>
+  </section>
+  <section id="community" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div>
+   <div class="eyebrow">LEARN TOGETHER</div><h1 class="h1">Student Community</h1>
+   <p class="muted">A space for Kullum learners to connect, share ideas and encourage one another.</p>
+   <div class="coming-hero glass"><div class="coming-orb">◎</div><span class="coming-label">COMING SOON</span><h2 class="h2">Your learning community.</h2><p class="small muted">We're planning a safe, moderated space where students can chat, form study groups and discuss academic topics.</p></div>
+   <div class="sectionhead"><h2 class="h2">Planned features</h2></div>
+   <div class="widecard glass roadmap-list"><div>◉ <span><b>One-to-one chats</b><small>Message other Kullum users.</small></span></div><div>◎ <span><b>Study groups</b><small>Collaborate around subjects and courses.</small></span></div><div>▤ <span><b>Academic discussions</b><small>Share questions, explanations and useful resources.</small></span></div><div>♧ <span><b>Safety and moderation</b><small>Reporting, blocking and community guidelines.</small></span></div></div>
+   <p class="tiny muted">Messaging is not active in this version. No messages are being sent or stored.</p>
+  </section>
+  <section id="settings" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div><div class="eyebrow">MAKE KULLUM YOURS</div><h1 class="h1">Settings</h1>
+   <div class="widecard glass"><b>Profile</b><div class="profile-photo-row"><img id="profilePhotoPreview" class="profile-photo" src="icon-192.png" alt="Profile picture preview"><div class="profile-photo-actions"><b>Your picture</b><p class="small muted">Choose a photo from your device.</p><label class="secondary photo-pick" for="profilePhotoInput">Choose picture</label><input id="profilePhotoInput" type="file" accept="image/*" class="file-hidden" onchange="handleProfilePhoto(this)"><button class="quiet small" onclick="removeProfilePhoto()">Remove picture</button></div></div><div class="field"><label>Display name</label><input id="settingsName" placeholder="Your name"></div><div class="field"><label>Learning category</label><select id="settingsCategory"><option>Examination preparation</option><option>SSS student</option><option>University student</option></select></div><button class="primary full" onclick="saveProfile()">Save profile</button></div>
+   <div class="widecard glass" style="margin-top:12px"><b>Data & backup</b><p class="small muted">Your workspace is stored on this device and browser. Export a backup before changing devices or clearing browser data.</p><div class="grid2"><button class="secondary" onclick="exportKullumBackup()">↓ Export backup</button><button class="secondary" onclick="$('backupFile').click()">↑ Restore backup</button></div><input id="backupFile" class="hide" type="file" accept=".json,application/json" onchange="importKullumBackup(this)"></div><div class="widecard glass" style="margin-top:12px"><b>Appearance</b><p class="small muted">Choose the colour atmosphere for your Kullum workspace.</p><div class="theme-grid"><button class="theme-option" data-theme-choice="midnight" onclick="setTheme('midnight')"><span class="theme-swatch swatch-midnight"></span><span><b>Midnight</b><small>Electric Blue</small></span><span class="theme-check">✓</span></button><button class="theme-option" data-theme-choice="ocean" onclick="setTheme('ocean')"><span class="theme-swatch swatch-ocean"></span><span><b>Ocean</b><small>Cool Cyan</small></span><span class="theme-check">✓</span></button><button class="theme-option" data-theme-choice="violet" onclick="setTheme('violet')"><span class="theme-swatch swatch-violet"></span><span><b>Violet</b><small>Soft Lavender</small></span><span class="theme-check">✓</span></button><button class="theme-option" data-theme-choice="emerald" onclick="setTheme('emerald')"><span class="theme-swatch swatch-emerald"></span><span><b>Emerald</b><small>Fresh Teal</small></span><span class="theme-check">✓</span></button></div></div>
+  </section>
+  <section id="about" class="screen">
+   <div class="backline"><button onclick="go('home')">← Home</button></div><div class="eyebrow">THE STORY BEHIND THE PLATFORM</div><h1 class="h1">About Kullum</h1><div class="widecard glass"><div class="row"><img src="icon-192.png" class="brandlogo" style="width:54px;height:54px" alt=""><div><b style="font-size:18px">Kullum</b><div class="small muted">Every Day. A Step Closer.</div></div></div><p style="margin-top:18px">Kullum is a personal learning and productivity platform created around a simple belief: students deserve tools that help them learn with clarity, prepare with intention and make steady progress.</p><p class="muted">Built from a student's understanding of the pressure of classes, examinations, competing priorities and the need for a more organised way to study, Kullum brings planning, focus, revision and academic tracking into one thoughtful space.</p><p class="muted">Whether you're preparing for an entrance examination, working through secondary-school subjects or managing university courses, Kullum is designed to help you take the next step with confidence.</p><div class="divider"></div><div class="eyebrow">OUR MISSION</div><h2 class="h2">Make purposeful learning easier to sustain.</h2><p class="small muted">Kullum Labs · Your Personal Learning & Productivity Platform.</p></div></section>
+ </main>
+ <nav class="bottomnav" id="bottomNav">
+  <button class="navitem active" data-go="home" onclick="go('home')"><b>⌂</b>Home</button>
+  <button class="navitem" data-go="timetable" onclick="go('timetable')"><b>▦</b>Planner</button>
+  <button class="navitem" data-go="focus" onclick="go('focus')"><b>◷</b>Focus</button>
+  <button class="navitem" onclick="openDrawer()"><b>☰</b>More</button>
+ </nav>
 </div>
+<div id="focusLock" class="focus-lock"><div class="focus-lock-inner"><div class="eyebrow">KULLUM · FOCUS SESSION</div><div class="timerface"><div><div class="timertext" id="lockTimer">25:00</div><div class="timerlabel">STAY WITH YOUR TASK</div></div></div><p class="muted">Your focus session is active. Navigation returns when the session ends.</p><button class="primary full" id="lockPause" onclick="toggleTimer()">Pause session</button></div></div>
+<div class="drawerback" id="drawerBack" onclick="if(event.target===this)closeDrawer()"><div class="drawer glass"><div class="handle"></div><div class="between"><h2 class="h2">Explore Kullum</h2><button class="iconbtn" onclick="closeDrawer()">×</button></div><button class="draweritem" onclick="drawerGo('syllabus')"><span>▤</span><div><strong>Syllabus & curriculum</strong><small>Subjects, topics and revision</small></div></button><button class="draweritem" onclick="drawerGo('cbt')"><span>✎</span><div><strong>CBT practice</strong><small>Mock exams and practice review</small></div></button><button class="draweritem" onclick="drawerGo('notes')"><span>▧</span><div><strong>Notes & flashcards</strong><small>Capture and recall</small></div></button><button class="draweritem" onclick="drawerGo('grades')"><span>◈</span><div><strong>GPA / CGPA calculator</strong><small>Semester and cumulative results</small></div></button><button class="draweritem" onclick="drawerGo('mistakes')"><span>↻</span><div><strong>Mistake notebook</strong><small>Track weak areas</small></div></button><button class="draweritem" onclick="drawerGo('countdown')"><span>⌛</span><div><strong>Exam countdown</strong><small>Keep your target date in view</small></div></button><button class="draweritem" onclick="drawerGo('resources')"><span>▣</span><div><strong>Resource library</strong><small>Organise learning materials</small></div></button><button class="draweritem" onclick="drawerGo('analytics')"><span>◫</span><div><strong>Progress & analytics</strong><small>Review your learning activity</small></div></button><button class="draweritem" onclick="drawerGo('settings')"><span>⚙</span><div><strong>Settings</strong><small>Profile and preferences</small></div></button><button class="draweritem" onclick="drawerGo('about')"><span>ⓘ</span><div><strong>About Kullum</strong><small>Our story and mission</small></div></button></div></div>
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal glass"><div class="handle"></div><div class="between"><h2 class="h2" id="modalTitle">Add</h2><button class="iconbtn" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
 <script>
-"use strict";
-const $=id=>document.getElementById(id);
-const KEY="studyos_moniepoint_style_v1";
-const groups=[
- {id:"independent",title:"Independent study",items:[
-  ["Biology","Focused study session"],["Chemistry","Focused study session"],["Physics","Focused study session"],
-  ["English","Focused study session"],["JAMB past questions","Timed practice"],["Review mistakes","Correct errors and record weak areas"]
- ]},
- {id:"techmed",title:"TechMed",items:[
-  ["Attend TechMed class","7:00 PM – 11:10 PM"],["Review today's lesson","After class or at your next suitable session"],
-  ["Attempt lesson questions","Check understanding, not just attendance"]
- ]},
- {id:"discipline",title:"Daily discipline",items:[
-  ["Control phone distractions","Keep the phone away during focused work"],
-  ["Protect sleep","Consistency beats all-nighters"],["Prepare tomorrow","Choose the first task before you stop"]
- ]}
-];
-const allTasks=()=>groups.flatMap(g=>g.items.map(x=>x[0]));
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
-let selected=today(),db={},storageOK=true,timerSeconds=1500,timerHandle=null,timerMode=25,profile={name:"",email:"",photo:""},syllabus=[],welcomeSeen=false;
-function blank(){return {checks:{},focus:"",hours:"",notes:""}}
-function safeStatus(id,msg){if($(id))$(id).textContent=msg}
-function loadDB(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed)){
- if(parsed.records){
-   db=parsed.records&&typeof parsed.records==="object"?parsed.records:{};
-   const savedProfile=parsed.profile&&typeof parsed.profile==="object"?parsed.profile:{};
-   profile={name:String(savedProfile.name||""),email:String(savedProfile.email||""),photo:typeof savedProfile.photo==="string"?savedProfile.photo:"",examDate:String(savedProfile.examDate||"")};
-   syllabus=Array.isArray(parsed.syllabus)?parsed.syllabus.filter(t=>t&&typeof t==="object"&&t.topic):[];
-   welcomeSeen=!!parsed.welcomeSeen;
-  }
- else db=parsed;
-}}}catch(e){storageOK=false;safeStatus("appStatus","Browser storage is unavailable. Export a backup before closing this page.")}}
-function saveDB(){if(!storageOK){safeStatus("appStatus","Saved data could not be read, so it is not being overwritten. Export a backup.");return false}try{localStorage.setItem(KEY,JSON.stringify({records:db,profile,syllabus,welcomeSeen}));safeStatus("appStatus","Saved on this device.");return true}catch(e){safeStatus("appStatus","Could not save. Storage may be full or blocked. Export a backup.");return false}}
-function record(d=selected){const x={...blank(),...db[d]};x.checks=x.checks||{};return x}
-function ensure(d=selected){return db[d]=record(d)}
-function meaningful(r){return !!(r&&(Object.values(r.att||{}).some(Boolean)||Object.values(r.checks||{}).some(Boolean)||String(r.focus||"").trim()||String(r.hours||"").trim()||String(r.notes||"").trim()))}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function taskHTML(items,r,p){return items.map(([name,desc],i)=>`<div class="task ${r.checks[name]?"done":""}"><input type="checkbox" id="${p}${i}" data-task="${esc(name)}" ${r.checks[name]?"checked":""}><label for="${p}${i}">${esc(name)}<small>${esc(desc)}</small></label></div>`).join("")}
-function renderLists(){
- const r=record();
- $("tasks").innerHTML=taskHTML(groups[0].items,r,"a");
- $("techTasks").innerHTML=taskHTML(groups[1].items,r,"b");
- $("disciplineTasks").innerHTML=taskHTML(groups[2].items,r,"c");
-}
-function renderPlan(){
- const r=record();renderLists();
- $("datePicker").value=selected;$("focusText").value=r.focus||"";$("hours").value=r.hours||"";$("notesText").value=r.notes||"";
-}
-function renderProgress(){
- const r=record(today()),n=allTasks().length,done=allTasks().filter(k=>r.checks[k]).length,p=Math.round(done/n*100);
- $("percent").textContent=p+"%";$("bar").style.width=p+"%";$("taskCount").textContent=`${done} of ${n} tasks completed`;
- $("progressMessage").textContent=p===100?"Plan complete":p>=50?"Good momentum":done?"Keep building momentum":"Ready when you are";
- $("hoursTotal").textContent=(r.hours||"0")+"h";
- const entries=Object.entries(db).filter(([d,x])=>meaningful(x)).sort((a,b)=>b[0].localeCompare(a[0]));
- $("daysTotal").textContent=entries.length;$("trackedDays").textContent=entries.length;
- let total=0,doneAll=0;
- entries.forEach(([d,x])=>{total+=n;doneAll+=allTasks().filter(k=>x.checks?.[k]).length});
- $("average").textContent=total?Math.round(doneAll/total*100)+"%":"0%";
- $("historyList").innerHTML=entries.length?entries.map(([d,x])=>{const c=allTasks().filter(k=>x.checks?.[k]).length;return `<div class="dayline"><span>${esc(d)}</span><b>${Math.round(c/n*100)}% · ${c}/${n}</b></div>`}).join(""):'<div class="empty">No activity recorded yet. Complete or save something to start your history.</div>';
- $("homeTasks").innerHTML=groups[0].items.slice(0,4).map(([name,desc],i)=>`<div class="task ${r.checks[name]?"done":""}"><input type="checkbox" id="h${i}" data-task="${esc(name)}" ${r.checks[name]?"checked":""}><label for="h${i}">${esc(name)}<small>${esc(desc)}</small></label></div>`).join("");
-}
-function refresh(){renderPlan();renderProgress()}
-function setTask(name,value,date){ensure(date).checks[name]=value;saveDB();renderLists();renderProgress()}
-document.addEventListener("change",e=>{const el=e.target.closest("input[data-task]");if(el){const id=el.id;setTask(el.dataset.task,el.checked,id[0]==="h"?today():selected);$(id)?.focus({preventScroll:true})}});
-function go(screen){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===screen));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.screen===screen));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.screen===screen));if(screen==="progress")renderProgress();window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.screen)));
-document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>go(b.dataset.screen)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
-$("datePicker").addEventListener("change",e=>{selected=e.target.value||today();refresh()});
-$("saveFocus").addEventListener("click",()=>{const r=ensure();r.focus=$("focusText").value.trim();r.hours=$("hours").value;saveDB();renderProgress();safeStatus("planStatus","Focus target saved.")});
-$("saveNotes").addEventListener("click",()=>{ensure().notes=$("notesText").value;saveDB();renderProgress();safeStatus("notesStatus","Reflection saved.")});
-$("exportBtn").addEventListener("click",()=>{
- const data=JSON.stringify({app:"Kullum",version:1,exportedAt:new Date().toISOString(),records:db,profile,syllabus,welcomeSeen},null,2);
- try{const blob=new Blob([data],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="studyos-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);safeStatus("appStatus","Backup export started.")}
- catch(e){$("exportFallback").classList.remove("hidden");$("exportFallback").value=data;$("exportFallback").focus();$("exportFallback").select();safeStatus("appStatus","Copy the backup text shown below and keep it somewhere safe.")}
-});
-$("resetBtn").addEventListener("click",()=>{if($("resetBtn").dataset.armed!=="yes"){$("resetBtn").dataset.armed="yes";$("resetBtn").textContent="Tap again to confirm";safeStatus("appStatus","Tap again within a few seconds to clear this selected day.");setTimeout(()=>{$("resetBtn").dataset.armed="";$("resetBtn").textContent="Reset selected day"},4000);return}delete db[selected];$("resetBtn").dataset.armed="";$("resetBtn").textContent="Reset selected day";saveDB();refresh();safeStatus("appStatus","Selected day reset.")});
-function renderClock(){const d=new Date(),h=d.getHours();$("todayDate").textContent=d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});$("greeting").textContent=(h<12?"GOOD MORNING":h<17?"GOOD AFTERNOON":"GOOD EVENING")+" · JAMB 2027"}
-let currentDay=today();
-function syncDay(){renderClock();if(today()===currentDay)return;const follow=selected===currentDay;currentDay=today();if(follow){selected=currentDay;renderPlan()}renderProgress();renderExtras()}
-renderClock();setInterval(()=>{syncDay();renderExtras()},60000);
-function fmtTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
-function finishFullTimer(){
- if(timerHandle)clearInterval(timerHandle);timerHandle=null;
- $("fullscreenTimer").classList.remove("show");document.querySelector(".app").inert=false;navigator.vibrate?.([300,150,300]);document.body.classList.remove("timer-locked");
- $("timerDisplay").textContent=fmtTime(timerMode*60);$("timerStart").textContent="Start focus session";
- $("timerLabel").textContent="Timer complete. Take a proper break.";
-}
-$("timerStart").addEventListener("click",()=>{
- if(timerHandle)return;
- timerSeconds=timerMode*60;
- const subject=$("timerSubject").value;
- const isFocus=timerMode===25||timerMode===50;
- $("fullTimerPhase").textContent=isFocus?"FOCUS SESSION":"BREAK TIME";
- $("fullTimerTitle").textContent=isFocus?"Stay focused.":"Take a breather.";
- $("fullTimerSubject").textContent=subject;
- $("fullscreenTimer").classList.add("show");document.querySelector(".app").inert=true;document.body.classList.add("timer-locked");
- $("fullTimerDisplay").textContent=fmtTime(timerSeconds);
- $("timerStart").textContent="Session running";
- timerEnd=Date.now()+timerSeconds*1000;
- timerHandle=setInterval(tick,250);
-});
-let timerEnd=0;
-function tick(){
- if(!timerHandle)return;
- timerSeconds=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
- $("fullTimerDisplay").textContent=fmtTime(timerSeconds);
- if(timerSeconds===0)finishFullTimer();
-}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();syncDay()}});
+const $=id=>document.getElementById(id);let current='welcome',mode='signin',timerSeconds=1500,timerRunning=false,timerInterval=null,timerKind='Focus',timerStartMinutes=25,focusMinutes=0;
+const store={get(){try{return JSON.parse(localStorage.getItem('kullum_data_v1')||'{}')}catch(e){return{}}},set(d){localStorage.setItem('kullum_data_v1',JSON.stringify(d))}};
+let data=store.get();for(const k of ['sessions','subjects','notes','flashcards','mistakes','mocks','resources','questions','cbtHistory'])if(!Array.isArray(data[k]))data[k]=[];if(!data.profile)data.profile={name:'',category:'Examination preparation'};let cbtIndex=0,cbtSet=[],cbtAnswers={},cbtSeconds=0,cbtInterval=null,cbtStartedAt=null;if(!data.focusMinutes)data.focusMinutes=0;
+function save(){store.set(data);renderAll()}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id)?.classList.add('active');current=id;$('bottomNav').style.display=['welcome'].includes(id)?'none':'grid';document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.dataset.go===id));closeDrawer();if(id==='home')renderHome();if(id==='settings')renderProfilePhoto();if(id==='grades'&&!$('courseRows').children.length)addCourseRow();renderAll();window.scrollTo({top:0,behavior:'smooth'})}
+function openDrawer(){$('drawerBack').classList.add('show')}function closeDrawer(){$('drawerBack').classList.remove('show')}function drawerGo(id){closeDrawer();go(id)}
+function openModal(type){const title={session:'Add study session',subject:'Add subject',note:'New note',flashcard:'Create flashcard',mistake:'Add to mistake notebook',countdown:'Set exam date',mock:'Plan a mock exam',resource:'Add learning resource'}[type];$('modalTitle').textContent=title;$('modalBody').innerHTML=modalForm(type);$('modalBack').classList.add('show')}
+function closeModal(){$('modalBack').classList.remove('show')}
+function modalForm(t){const f=(label,id,placeholder='',type='text')=>`<div class="field"><label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}"></div>`;let body='';
+if(t==='session')body=f('Session title','mTitle','e.g. Biology — Cell structure')+`<div class="formgrid">${f('Day','mDay','Monday')}${f('Start time','mStart','','time')}</div>${f('End time','mEnd','','time')}`+f('Subject (optional)','mSubject','Biology');
+if(t==='subject')body=f('Subject / course name','mSubjectName','e.g. Biology')+`<div class="field"><label>Topics (one per line)</label><textarea id="mTopics" placeholder="Cell structure&#10;Nutrition&#10;Transport"></textarea></div>`;
+if(t==='note')body=f('Note title','mNoteTitle','What are you learning?')+`<div class="field"><label>Note</label><textarea id="mNoteText" placeholder="Write your notes here..."></textarea></div>`;
+if(t==='flashcard')body=f('Question / front','mQuestion','What do you want to recall?')+`<div class="field"><label>Answer / back</label><textarea id="mAnswer" placeholder="Write the answer..."></textarea></div>`;
+if(t==='mistake')body=f('Subject / topic','mMistakeTopic','e.g. Physics — Motion')+`<div class="field"><label>What did you get wrong?</label><textarea id="mMistakeText" placeholder="Record the misconception and the correct idea..."></textarea></div>`;
+if(t==='countdown')body=f('Examination name','mExamName','e.g. JAMB 2027')+f('Exam date','mExamDate','','date');
+if(t==='mock')body=f('Exam / subject','mMockName','e.g. JAMB Biology')+f('Duration (minutes)','mMockDuration','60','number');
+if(t==='resource')body=f('Resource title','mResourceTitle','Textbook, PDF or website')+f('Link (optional)','mResourceLink','https://...');
+return body+`<button class="primary full" style="margin-top:12px" onclick="saveModal('${t}')">Save</button>`}
+function val(id){return $(id)?.value?.trim()||''}
+function saveModal(t){if(t==='session'){if(!val('mTitle')||!val('mDay')||!val('mStart'))return toast('Please enter a title, day and start time.');data.sessions.push({title:val('mTitle'),day:val('mDay'),start:val('mStart'),end:val('mEnd'),subject:val('mSubject')})}
+if(t==='subject'){if(!val('mSubjectName'))return toast('Enter a subject name.');data.subjects.push({name:val('mSubjectName'),topics:val('mTopics').split('\n').map(x=>x.trim()).filter(Boolean).map(title=>({title,status:'Not started'}))})}
+if(t==='note'){if(!val('mNoteTitle'))return toast('Enter a note title.');data.notes.push({title:val('mNoteTitle'),text:val('mNoteText'),date:new Date().toLocaleDateString()})}
+if(t==='flashcard'){if(!val('mQuestion')||!val('mAnswer'))return toast('Add both a question and answer.');data.flashcards.push({q:val('mQuestion'),a:val('mAnswer')})}
+if(t==='mistake'){if(!val('mMistakeTopic')||!val('mMistakeText'))return toast('Complete both fields.');data.mistakes.push({topic:val('mMistakeTopic'),text:val('mMistakeText')})}
+if(t==='countdown'){if(!val('mExamDate'))return toast('Choose an exam date.');data.exam={name:val('mExamName')||'My examination',date:val('mExamDate')}}
+if(t==='mock'){data.mocks.push({name:val('mMockName')||'Practice session',duration:val('mMockDuration')||'60',date:new Date().toLocaleDateString()})}
+if(t==='resource'){if(!val('mResourceTitle'))return toast('Enter a resource title.');data.resources.push({title:val('mResourceTitle'),link:val('mResourceLink')})}
+closeModal();save();toast('Saved to your Kullum workspace.')}
+function renderAll(){renderHome();renderSessions();renderSubjects();renderNotes();renderMistakes();renderMocks();renderResources();renderFocus()}
+function renderHome(){if(data.profile.name)$('welcomeName').textContent='Good to see you, '+data.profile.name.split(' ')[0]+'.';$('categoryPill').textContent=data.profile.category;$('todayFocus').textContent=(data.focusMinutes||0)+' min';let todays=data.sessions.filter(s=>s.day.toLowerCase()===new Date().toLocaleDateString('en-US',{weekday:'long'}).toLowerCase());$('todayList').innerHTML=todays.length?todays.map(s=>`<div class="listrow"><b>${esc(s.title)}</b><div class="small muted">${esc(s.start)} ${s.end?'– '+esc(s.end):''} · ${esc(s.subject||s.day)}</div></div>`).join(''):'<div class="empty">Your day is open. Add a study session to get started.</div>'}
+function renderSessions(){$('sessionList').innerHTML=data.sessions.length?data.sessions.map((s,i)=>`<div class="listrow between"><div><b>${esc(s.title)}</b><div class="small muted">${esc(s.day)} · ${esc(s.start)} ${s.end?'– '+esc(s.end):''}</div></div><button class="quiet" onclick="removeItem('sessions',${i})">Remove</button></div>`).join(''):'<div class="empty">No sessions yet. Add your first study session.</div>'}
+function renderSubjects(){$('subjectList').innerHTML=data.subjects.length?data.subjects.map((s,i)=>`<div class="listrow"><div class="between"><b>${esc(s.name)}</b><span class="tag">${s.topics.filter(t=>t.status==='Studied').length}/${s.topics.length} studied</span></div>${s.topics.map((t,j)=>`<label class="checkrow"><input type="checkbox" ${t.status==='Studied'?'checked':''} onchange="topicStatus(${i},${j},this.checked)"><span>${esc(t.title)}</span><small class="muted" style="margin-left:auto">${esc(t.status)}</small></label>`).join('')}<button class="quiet small" onclick="addTopic(${i})">＋ Add topic</button></div>`).join(''):'<div class="empty">No subjects yet. Add a subject and its topics.</div>'}
+function renderNotes(){$('noteList').innerHTML=data.notes.length?data.notes.map((n,i)=>`<div class="listrow"><div class="between"><b>${esc(n.title)}</b><button class="quiet small" onclick="removeItem('notes',${i})">Delete</button></div><p class="small muted">${esc(n.text)}</p><small class="muted">${esc(n.date)}</small></div>`).join(''):'<div class="empty">Your notes will appear here.</div>';$('flashList').innerHTML=data.flashcards.length?data.flashcards.map((f,i)=>`<details class="listrow"><summary>${esc(f.q)}</summary><p class="small muted">${esc(f.a)}</p><button class="quiet small" onclick="removeItem('flashcards',${i})">Delete card</button></details>`).join(''):'<p class="small muted">No flashcards yet.</p>'}
+function renderMistakes(){$('mistakeList').innerHTML=data.mistakes.length?data.mistakes.map((m,i)=>`<div class="listrow"><div class="between"><b>${esc(m.topic)}</b><button class="quiet small" onclick="removeItem('mistakes',${i})">Delete</button></div><p class="small muted">${esc(m.text)}</p></div>`).join(''):'<div class="empty">No mistakes recorded yet.</div>'}
+function renderMocks(){$('mockList').innerHTML=data.mocks.length?data.mocks.map(m=>`<div class="listrow"><b>${esc(m.name)}</b><div class="small muted">${esc(m.duration)} minutes · ${esc(m.date)}${m.total?' · Score '+m.score+'/'+m.total:''}</div></div>`).join(''):'<div class="empty">Your practice history will appear here.</div>'}
+function renderResources(){$('resourceList').innerHTML=data.resources.length?data.resources.map((r,i)=>`<div class="listrow"><b>${esc(r.title)}</b>${r.link?`<div class="small"><a style="color:var(--ice)" href="${safeUrl(r.link)}" target="_blank" rel="noopener">Open resource ↗</a></div>`:''}<button class="quiet small" onclick="removeItem('resources',${i})">Remove</button></div>`).join(''):'<div class="empty">Your resources will appear here.</div>'}
+function removeItem(key,i){data[key].splice(i,1);save()}function topicStatus(i,j,checked){data.subjects[i].topics[j].status=checked?'Studied':'Not started';save()}function addTopic(i){const t=prompt('Enter the topic exactly as written in your syllabus:');if(t?.trim()){data.subjects[i].topics.push({title:t.trim(),status:'Not started'});save()}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function safeUrl(s){try{let u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:'#'}catch(e){return '#'}}
 
-function renderProfile(){
-  $("profileName").value=profile.name||"";
-  $("profileEmail").value=profile.email||"";
-  $("profileDisplayName").textContent=profile.name||"Student";
-  $("profileDisplayEmail").textContent=profile.email||"Add your email address";
-  const initial=(profile.name||"S").trim().charAt(0).toUpperCase()||"S";
-  $("profileInitial").textContent=initial;
-  const top=document.querySelector(".avatar");
-  if(profile.photo){
-   top.innerHTML="";
-   const topImg=document.createElement("img");topImg.src=profile.photo;topImg.alt="Profile picture";top.appendChild(topImg);
-  }else top.textContent=initial;
-  const preview=$("profilePhotoPreview"),welcomeImg=$("welcomeAvatar"),welcomeInitial=$("welcomeInitial");
-  if(profile.photo){
-   preview.src=profile.photo;preview.style.display="block";$("profileInitial").style.display="none";
-   welcomeImg.src=profile.photo;welcomeImg.style.display="block";welcomeInitial.style.display="none";
-  }else{
-   preview.removeAttribute("src");preview.style.display="none";$("profileInitial").style.display="grid";
-   welcomeImg.removeAttribute("src");welcomeImg.style.display="none";welcomeInitial.style.display="grid";
-  }
-  $("welcomeTitle").innerHTML=profile.name?"Welcome back,<br>"+esc(profile.name)+".":"Welcome to<br>Kullum.";
-  $("welcomeCopy").textContent=profile.name?"Your learning journey is waiting. Ready to make today count?":"Your goals start with one focused session. When you're ready, let's begin.";
-  $("headerWelcome").innerHTML=profile.name?"Welcome, "+esc(profile.name)+".<br>Let's make today count.":"Good to see you.<br>Let's make today count.";
-  document.title=profile.name?profile.name+" — Kullum":"Kullum — Every Day. A Step Closer.";
-}
+function saveProfile(){data.profile.name=val('settingsName');data.profile.category=$('settingsCategory').value;save();toast('Profile preferences saved.')}
+function beginKullum(){go('home');toast('Welcome to Kullum. Your workspace is ready.')}
+function setTheme(name){const allowed=['midnight','ocean','violet','emerald'];if(!allowed.includes(name))return;data.theme=name;store.set(data);applyTheme();toast('Theme updated.')}
+function applyTheme(){const name=data.theme||'midnight';document.documentElement.dataset.theme=name;document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===name));}
+function handleProfilePhoto(input){const file=input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/'))return toast('Please choose an image file.');const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');const size=420;canvas.width=size;canvas.height=size;const scale=Math.max(size/img.width,size/img.height);const w=img.width*scale,h=img.height*scale;const ctx=canvas.getContext('2d');ctx.drawImage(img,(size-w)/2,(size-h)/2,w,h);try{data.profile.photo=canvas.toDataURL('image/jpeg',0.78);save();renderProfilePhoto();toast('Profile picture updated.')}catch(e){toast('This image could not be saved. Try a smaller picture.')}};img.onerror=()=>toast('That picture could not be opened.');img.src=reader.result;};reader.readAsDataURL(file);}
+function renderProfilePhoto(){const el=$('profilePhotoPreview');if(el)el.src=data.profile.photo||'icon-192.png';}
+function removeProfilePhoto(){delete data.profile.photo;save();renderProfilePhoto();toast('Profile picture removed.')}
+function setTimer(min,kind){clearInterval(timerInterval);timerRunning=false;timerKind=kind;timerStartMinutes=min;timerSeconds=min*60;if(kind!=='Focus')hideFocusLock();$('timerMode').textContent=kind.toUpperCase()+' SESSION';$('timerToggle').textContent='Start '+kind.toLowerCase();renderFocus()}
+function renderFocus(){if($('timerDisplay'))$('timerDisplay').textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0');if($('focusTotal'))$('focusTotal').textContent=(data.focusMinutes||0)+' min';if($('analyticsFocus'))$('analyticsFocus').textContent=data.focusMinutes||0;if($('analyticsTopics'))$('analyticsTopics').textContent=data.subjects.reduce((n,s)=>n+s.topics.filter(t=>t.status==='Studied').length,0)}
+function toggleTimer(){if(timerRunning){clearInterval(timerInterval);timerRunning=false;$('timerToggle').textContent='Resume';if($('lockPause'))$('lockPause').textContent='Resume session';return}timerRunning=true;$('timerToggle').textContent='Pause';if(timerKind==='Focus')showFocusLock();if($('lockPause'))$('lockPause').textContent='Pause session';timerInterval=setInterval(()=>{timerSeconds--;if(timerSeconds<=0){clearInterval(timerInterval);timerRunning=false;if(timerKind==='Focus'){data.focusMinutes=(data.focusMinutes||0)+timerStartMinutes;save();toast('Focus session complete. Take a short break.')}else toast('Break complete. Ready when you are.');setTimer(timerKind==='Focus'?5:25,timerKind==='Focus'?'Short break':'Focus')}renderFocus();if($('lockTimer'))$('lockTimer').textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0')},1000)}
+function showFocusLock(){if($('focusLock'))$('focusLock').classList.add('show');if($('lockTimer'))$('lockTimer').textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0')}function hideFocusLock(){if($('focusLock'))$('focusLock').classList.remove('show')}
+function resetTimer(){clearInterval(timerInterval);timerRunning=false;hideFocusLock();timerSeconds=timerKind==='Focus'?1500:300;$('timerToggle').textContent='Start '+timerKind.toLowerCase();renderFocus()}
+function addCourseRow(){const div=document.createElement('div');div.className='formgrid course-row';div.innerHTML=`<div class="field"><label>Course code / name</label><input class="course-name" placeholder="e.g. BCH 211"></div><div class="field"><label>Credit units</label><input class="course-cu" type="number" min="0" step=".5" placeholder="3"></div><div class="field"><label>Grade</label><select class="course-grade"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></div><div class="field"><label>&nbsp;</label><button class="secondary" onclick="this.closest('.course-row').remove()">Remove course</button></div>`;$('courseRows').appendChild(div)}
+function calculateGPA(){let scale=Number($('gradeScale').value),rows=[...document.querySelectorAll('.course-row')],cu=0,qp=0;
+const gradePoints=scale===5?{A:5,B:4,C:3,D:2,E:1,F:0}:{A:4,B:3,C:2,D:1,E:0,F:0};
+rows.forEach(r=>{let c=Number(r.querySelector('.course-cu').value)||0,g=gradePoints[r.querySelector('.course-grade').value];if(c>0){cu+=c;qp+=c*g}});if(!cu)return toast('Enter credit units for at least one course.');let gpa=qp/cu;$('gpaResult').classList.remove('hide');$('gpaResult').innerHTML=`<div class="eyebrow">SEMESTER GPA</div><div class="stat">${gpa.toFixed(2)} / ${scale.toFixed(1)}</div><div class="small muted">${cu} credit units · ${qp.toFixed(2)} quality points</div>`;data.latest={qp,cu,gpa};save()}
+function calculateCGPA(){let pqp=Number($('prevQP').value)||0,pcu=Number($('prevCU').value)||0,cur=data.latest;if(!cur)return toast('Calculate this semester GPA first.');let cg=(pqp+cur.qp)/(pcu+cur.cu);$('cgpaResult').classList.remove('hide');$('cgpaResult').innerHTML=`<div class="eyebrow">CUMULATIVE GPA</div><div class="stat">${cg.toFixed(2)} / ${$('gradeScale').value}</div><div class="small muted">${(pcu+cur.cu).toFixed(1)} total credit units</div>`}
+function updateCountdown(){if(!data.exam){$('countdownValue').textContent='No date set';$('countdownLabel').textContent='Choose an examination date.';return}let diff=Math.ceil((new Date(data.exam.date+'T00:00:00')-new Date())/86400000);$('countdownValue').textContent=diff>=0?diff+' days':'Date passed';$('countdownLabel').textContent=data.exam.name+' · '+data.exam.date}
 
-$("profilePhoto").addEventListener("change",e=>{
- const file=e.target.files&&e.target.files[0];if(!file)return;
- if(!file.type.startsWith("image/")){safeStatus("photoStatus","Please choose an image file.");e.target.value="";return}
- if(file.size>15*1024*1024){safeStatus("photoStatus","Choose an image under 15 MB.");e.target.value="";return}
- safeStatus("photoStatus","Preparing picture…");
- const url=URL.createObjectURL(file),img=new Image();
- img.onload=()=>{
-  try{
-   const c=document.createElement("canvas"),k=Math.min(1,360/Math.max(img.width,img.height));
-   c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
-   const ctx=c.getContext("2d");if(!ctx)throw new Error("Canvas unavailable");
-   ctx.drawImage(img,0,0,c.width,c.height);
-   const compressed=c.toDataURL("image/jpeg",.72);
-   if(compressed.length>1800000)throw new Error("Image too large");
-   profile.photo=compressed;renderProfile();const saved=saveDB();
-   safeStatus("photoStatus",saved?"Picture uploaded and saved.":"Picture uploaded for this session; browser storage is unavailable.");
-  }catch(err){safeStatus("photoStatus","Could not save this image. Try a smaller JPG or PNG.");}
-  finally{URL.revokeObjectURL(url);e.target.value="";}
- };
- img.onerror=()=>{URL.revokeObjectURL(url);e.target.value="";safeStatus("photoStatus","Image could not be opened. Try JPG or PNG.");};
- img.src=url;
-});
 
-$("saveProfile").addEventListener("click",()=>{
- const name=$("profileName").value.trim(),email=$("profileEmail").value.trim();
- if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){safeStatus("profileStatus","Enter a valid email address, or leave it blank.");return}
- profile={...profile,name,email};saveDB();renderProfile();safeStatus("profileStatus","Profile saved on this device.");
-});
-function renderSyllabus(){
- renderExtras();
- const filter=$("syllabusFilter").value;
- const filtered=syllabus.filter(t=>filter==="All subjects"||t.subject===filter);
- const read=syllabus.filter(t=>t.read).length,total=syllabus.length,pct=total?Math.round(read/total*100):0;
- $("syllabusOverall").textContent=`${read} / ${total} read`;$("syllabusBar").style.width=pct+"%";$("syllabusPercent").textContent=pct+"% completed";
- $("syllabusList").innerHTML=filtered.length?filtered.map(t=>`<div class="syllabus-topic ${t.read?"read":""}"><input type="checkbox" id="s-${esc(t.id)}" data-syllabus="${esc(t.id)}" ${t.read?"checked":""} aria-label="Mark ${esc(t.topic)} as read"><label for="s-${esc(t.id)}">${esc(t.topic)}<small>${esc(t.subject)}${t.detail?" · "+esc(t.detail):""}</small></label><button class="small-danger" data-delete-topic="${esc(t.id)}" aria-label="Delete topic">Delete</button></div>`).join(""):'<div class="empty">No topics here yet. Add a topic from your syllabus above.</div>';
-}
-$("addTopic").addEventListener("click",()=>{
- const topic=$("topicName").value.trim();if(!topic){safeStatus("syllabusStatus","Enter a topic first.");return}
- syllabus.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),subject:$("syllabusSubject").value,topic,detail:$("topicDetail").value.trim(),read:false});
- $("topicName").value="";$("topicDetail").value="";saveDB();renderSyllabus();safeStatus("syllabusStatus","Topic added to your syllabus.");
-});
-$("syllabusFilter").addEventListener("change",renderSyllabus);
-document.addEventListener("change",e=>{
- const cb=e.target.closest("input[data-syllabus]");if(cb){const t=syllabus.find(x=>x.id===cb.dataset.syllabus);if(t){t.read=cb.checked;saveDB();renderSyllabus()}}
-});
-document.addEventListener("click",e=>{
- const del=e.target.closest("[data-delete-topic]");if(del&&!del.dataset.armed){del.dataset.armed="1";del.textContent="Confirm";setTimeout(()=>{delete del.dataset.armed;del.textContent="Delete"},3000)}else if(del){syllabus=syllabus.filter(t=>t.id!==del.dataset.deleteTopic);saveDB();renderSyllabus()}
- const menu=e.target.closest("[data-menu-go]");if(menu)go(menu.dataset.menuGo);
-});
-document.querySelectorAll("[data-preset]").forEach(btn=>btn.addEventListener("click",()=>{
- if(timerHandle){clearInterval(timerHandle);timerHandle=null}
- timerMode=Number(btn.dataset.preset);timerSeconds=timerMode*60;
- $("timerDisplay").textContent=String(timerMode).padStart(2,"0")+":00";
- const isFocus=timerMode===25||timerMode===50;
- $("timerLabel").textContent=(isFocus?"Focus session":"Break")+" · "+timerMode+" minutes";
- $("timerStart").textContent=isFocus?"Start focus session":"Start break";
- document.querySelectorAll("[data-preset]").forEach(b=>b.classList.toggle("selected",b===btn));
-}));
+function exportKullumBackup(){const payload={app:'Kullum',version:3,exportedAt:new Date().toISOString(),data};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kullum-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('Backup export started.')}
+function importKullumBackup(input){const file=input.files&&input.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result),restored=parsed.data||parsed.records;if(parsed.app!=='Kullum'||!restored||typeof restored!=='object')throw Error('This is not a Kullum backup.');if(!confirm('Restore this backup? Current data on this device will be replaced.'))return;data=restored;for(const k of ['sessions','subjects','notes','flashcards','mistakes','mocks','resources','questions','cbtHistory'])if(!Array.isArray(data[k]))data[k]=[];if(!data.profile)data.profile={name:'',category:'Examination preparation'};store.set(data);applyTheme();renderAll();renderProfilePhoto();toast('Backup restored successfully.')}catch(e){toast('Backup could not be restored: '+e.message)}finally{input.value=''}};r.readAsText(file)}
 
-document.querySelectorAll(".subject-action").forEach(b=>b.addEventListener("click",()=>{$("timerSubject").value=b.closest(".subject-row").querySelector("b").textContent;go("focus")}));
-function parseSyllabus(text,fallback){
- const lines=text.split(/\r?\n/).map(l=>l.replace(/\s+/g," ").trim()).filter(Boolean);
- const marker=/^(\d{1,2}(?:\.\d{1,2})*[.)]?(?= )|\([a-z]{1,4}\)|[a-z]{1,4}[.)](?= )|[•▪●*-])\s*(.+)$/i;
- const numbered=lines.some(l=>marker.test(l));
- let subject=fallback,parent="",skip=false;const out=[];
- for(const line of lines){
-  const h=line.match(/^(?:subject ?: ?)?(biology|chemistry|physics|(?:use of )?english(?: language)?)(?: syllabus)?:?$/i);
-  if(h){const n=h[1].toLowerCase();subject=n.includes("english")?"English":n[0].toUpperCase()+n.slice(1);parent="";skip=false;continue}
-  if(/candidates should be able to|^objectives?:?$/i.test(line)){skip=true;continue}
-  const m=line.match(marker),top=m&&/^\d+[.)]?$/.test(m[1]);
-  if(top)skip=false;
-  if(skip||/^(\d+|page \d+.*|topics?.*(contents?|notes).*)$/i.test(line))continue;
-  if(numbered&&!m){const last=out[out.length-1];if(last&&/^[a-z&(,]/.test(line)){last.topic+=" "+line;if(!last.detail)parent=last.topic}continue}
-  const topic=(m?m[2]:line).replace(/[:;,]+$/,"").trim();
-  if(topic.length<3)continue;
-  out.push({subject,topic,detail:top?"":parent});
-  if(top)parent=topic;
- }
- return out;
-}
-const loadScript=src=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>{t.remove();no(new Error("offline"))};document.head.appendChild(t)});
-const CDN="https://cdnjs.cloudflare.com/ajax/libs/";
-async function readPDF(file){
- if(!window.pdfjsLib)await loadScript(CDN+"pdf.js/3.11.174/pdf.min.js");
- pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+"pdf.js/3.11.174/pdf.worker.min.js";
- const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;
- let out="",cut=Infinity;
- for(let n=1;n<=pdf.numPages;n++){
-  const items=(await (await pdf.getPage(n)).getTextContent()).items.filter(i=>i.str.trim());
-  const head=items.find(i=>/^\s*OBJECTIVES\s*$/.test(i.str));
-  if(head)cut=head.transform[4]-40;
-  const rows=new Map();
-  items.filter(i=>i.transform[4]<cut).forEach(i=>{const y=Math.round(i.transform[5]/3);if(!rows.has(y))rows.set(y,[]);rows.get(y).push(i)});
-  out+=[...rows].sort((a,b)=>b[0]-a[0]).map(([,v])=>v.sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(" ")).join("\n")+"\n";
- }
- return out;
-}
-async function handleSyllabusUpload(file,subjectSelect,statusId){
- if(!file)return;
- const name=file.name.toLowerCase();
- if(!/\.(pdf|docx|txt)$/.test(name)){safeStatus(statusId,"Choose a PDF, DOCX, or TXT file.");return}
- if(file.size>25*1024*1024){safeStatus(statusId,"Choose a file under 25 MB.");return}
- safeStatus(statusId,"Reading "+file.name+"…");
- try{
-  let extracted="";
-  if(name.endsWith(".pdf"))extracted=await readPDF(file);
-  else if(name.endsWith(".docx")){
-   if(!window.mammoth)await loadScript(CDN+"mammoth/1.8.0/mammoth.browser.min.js");
-   extracted=(await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()})).value||"";
-  }else extracted=await file.text();
-  if(!extracted.trim()){safeStatus(statusId,"No selectable text found. Scanned PDFs need OCR; paste topics manually.");return}
-  $("importText").value=extracted.trim();
-  if(subjectSelect)$("importSubject").value=subjectSelect.value;
-  safeStatus(statusId,"File loaded. Open Syllabus and tap “Sort into topics” to import it.");
- }catch(err){safeStatus(statusId,"Could not read this file. Check your internet or paste the text instead.");}
-}
-$("syllabusFile").addEventListener("change",async e=>{
- const file=e.target.files&&e.target.files[0];e.target.value="";
- await handleSyllabusUpload(file,$("importSubject"),"importStatus");
-});
-$("profileSyllabusFile").addEventListener("change",async e=>{
- const file=e.target.files&&e.target.files[0];e.target.value="";
- await handleSyllabusUpload(file,$("profileImportSubject"),"profileSyllabusStatus");
-});
-$("openSyllabusFromProfile").addEventListener("click",()=>{
- go("syllabus");
- if($("importText").value.trim())safeStatus("importStatus","Your file is ready. Check the extracted text, then tap Sort into topics.");
-});
-let lastImport=[];
-$("importBtn").addEventListener("click",()=>{
- const key=t=>[t.subject,t.detail,t.topic].join("|").toLowerCase(),seen=new Set(syllabus.map(key));
- const added=parseSyllabus($("importText").value,$("importSubject").value).filter(t=>!seen.has(key(t))&&seen.add(key(t))).map((t,i)=>({...t,id:Date.now().toString(36)+"-"+i,read:false}));
- if(!added.length){safeStatus("importStatus","No new topics found.");return}
- syllabus.push(...added);lastImport=added.map(t=>t.id);$("importText").value="";$("syllabusFilter").value="All subjects";saveDB();renderSyllabus();
- $("undoImport").classList.remove("hidden");
- safeStatus("importStatus",added.length+" topics added. Scroll down and tick the ones you have finished.");
-});
-$("undoImport").addEventListener("click",()=>{syllabus=syllabus.filter(t=>!lastImport.includes(t.id));saveDB();renderSyllabus();$("undoImport").classList.add("hidden");safeStatus("importStatus","Import removed.")});
-$("restoreFile").addEventListener("change",async e=>{
- const file=e.target.files[0];if(!file)return;e.target.value="";
- const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
- try{
-  const d=JSON.parse(await file.text());
-  if(!["Kullum","StudyOS"].includes(d.app)||!obj(d.records))throw new Error("format");
-  Object.entries(d.records).forEach(([k,v])=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&obj(v))db[k]=v});
-  const have=new Set(syllabus.map(t=>t.id));
-  (Array.isArray(d.syllabus)?d.syllabus:[]).forEach(t=>{if(obj(t)&&typeof t.topic==="string"&&typeof t.id==="string"&&!have.has(t.id))syllabus.push(t)});
-  const p=obj(d.profile)?d.profile:{};
-  profile={examDate:String(p.examDate||profile.examDate||""),name:String(p.name||profile.name),email:String(p.email||profile.email),photo:String(p.photo||"").startsWith("data:image/")?p.photo:profile.photo};
-  const saved=saveDB();refresh();renderProfile();renderSyllabus();
-  safeStatus("appStatus",saved?"Backup restored.":"Backup loaded for now, but it could not be saved.");
- }catch(err){safeStatus("appStatus","That is not a Kullum backup file.")}
-});
-const WEEK=[null,["Biology","Chemistry"],["English","Physics"],["Biology","Chemistry"],["Physics","English"],["Chemistry","Biology"],["Physics","English"]];
-const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const START=new Date(2026,10,30),END=new Date(2027,1,21);
-function renderExtras(){
- const now=new Date();now.setHours(0,0,0,0);
- const d=now.getDay(),week=Math.floor(Math.round((now-START)/864e5)/7)+1,on=now>=START&&now<=END;
- const c=WEEK[d];
- const clock=new Date(),mins=clock.getHours()*60+clock.getMinutes(),TIMES=[["7:00 PM",1140],["9:10 PM",1270]];
- let done=20,total=39;
- for(let x=new Date(2026,11,28);x<=now&&x<=END;x.setDate(x.getDate()+1)){
-  if(!WEEK[x.getDay()])continue;
-  const key=`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`,att=db[key]?.att||{};
-  TIMES.forEach(([,m],n)=>{if(att[n]){done++;total++}else if(x<now||mins>=m)total++});
- }
- const pct=Math.round(done/total*100),mine=db[today()]?.att||{};
- $("todayClass").innerHTML=`<div class="card-head"><b>Class attendance<br>${pct}% · ${done} of ${total}</b><span class="ring" style="--p:${pct}%"></span></div>`+(on&&c?c.map((name,n)=>`<div class="session"><span><b>${TIMES[n][0]}</b> ${name}</span><button class="secondary" data-att="${n}" ${mins<TIMES[n][1]&&!mine[n]?"disabled":""}>${mine[n]?"Attended ✓":mins<TIMES[n][1]?"Not yet":"Mark attended"}</button></div>`).join(""):"<div>No class to mark today.</div>");
- const left_ms=new Date(2026,11,30,23,59)-clock,h=Math.floor(left_ms/36e5);
- $("mockCard").innerHTML=left_ms>0?`<div class="mock"><small>${Math.floor(h/24)}D ${h%24}H LEFT</small><h2>First Monthly Mock: Medical Sciences</h2><div>Closes Wed 30 Dec at 11:59 PM. 180 questions, 120 minutes.</div><a href="https://techmedng.com/dashboard/" target="_blank" rel="noopener">Start on TECHMED</a></div>`:"";
- $("weekList").innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="dayline"><b>${DAYS[i]}${i===d?" (today)":""}</b><span>${WEEK[i]?WEEK[i].join(", then "):"KAIRO CBT drill"}</span></div>`).join("");
- const subs=["Biology","Chemistry","Physics","English"];
- $("subjectProgress").innerHTML=subs.map(n=>{const a=syllabus.filter(t=>t.subject===n),k=a.filter(t=>t.read).length,p=a.length?Math.round(k/a.length*100):0;return `<div class="dayline"><span>${n}</span><b>${k}/${a.length} · ${p}%</b></div><div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div>`}).join("");
- const queues=subs.map(n=>syllabus.filter(t=>t.subject===n&&!t.read)),left=queues.flat().length,mixed=[];
- for(let i=0;mixed.length<left;i++)queues.forEach(q=>q[i]&&mixed.push(q[i]));
- const date=profile.examDate||"";$("examDate").value=date;
- const days=date?Math.round((new Date(date+"T00:00")-now)/864e5):0;
- const per=days>0&&left?Math.ceil(left/Math.max(1,days-14)):0;
- $("planSummary").textContent=!syllabus.length?"Add your syllabus in Curriculum first.":!left?"Every topic is ticked. Time to revise and practise.":days<=0?"Enter a future exam date.":`${days} days left, ${left} topics to go: about ${per} a day.`;
- $("planList").innerHTML=per?mixed.slice(0,per).map((t,i)=>`<div class="syllabus-topic"><input type="checkbox" id="p${i}" data-syllabus="${esc(t.id)}"><label for="p${i}">${esc(t.topic)}<small>${esc(t.subject)}</small></label></div>`).join(""):'<div class="empty">Nothing planned yet.</div>';
-}
-$("examDate").addEventListener("change",e=>{profile.examDate=e.target.value;saveDB();renderExtras()});
-$("todayClass").addEventListener("click",e=>{const b=e.target.closest("[data-att]");if(!b)return;const rec=ensure(today());rec.att={...rec.att,[b.dataset.att]:!rec.att?.[b.dataset.att]};saveDB();renderProgress();renderExtras()});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
-const closePanels=()=>["drawer","bellPanel"].forEach(i=>$(i).classList.add("hidden"));
-function toggle(id){const open=$(id).classList.contains("hidden");closePanels();if(open)$(id).classList.remove("hidden");scrollTo(0,0)}
-$("drawerBtn").addEventListener("click",()=>{$("dName").textContent=profile.name||"Your name";$("dEmail").textContent=profile.email||"";toggle("drawer")});
-$("bellBtn").addEventListener("click",()=>{const c=WEEK[new Date().getDay()],m=$("mockCard").querySelector("h2");$("bellPanel").innerHTML=`<p><b>Reminders</b></p><p>${c?"Classes today: "+c[0]+" at 7:00 PM, "+c[1]+" at 9:10 PM.":"No subject class today."}</p>${m?"<p>Mock closes Wed 30 Dec at 11:59 PM.</p>":""}`;toggle("bellPanel")});
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{closePanels();go(b.dataset.go)}));
-function setDark(d){document.body.classList.toggle("dark",d);$("themeBtn").textContent=d?"Light theme":"Dark theme";try{localStorage.setItem("studyos-dark",d?"1":"0")}catch(e){}}
-$("themeBtn").addEventListener("click",()=>setDark(!document.body.classList.contains("dark")));
-try{setDark(localStorage.getItem("studyos-dark")==="1")}catch(e){}
-loadDB();refresh();renderProfile();renderSyllabus();go("home");
-if(!welcomeSeen){$("welcomeScreen").classList.add("show")}
-$("beginButton").addEventListener("click",()=>{welcomeSeen=true;saveDB();$("welcomeScreen").classList.remove("show");go("home")});
+function showCbtPanel(which){$('manualQuestionPanel').classList.toggle('hide',which!=='manual')}
+function addManualQuestion(){const question=val('qText'),options=[$('qA').value.trim(),$('qB').value.trim(),$('qC').value.trim(),$('qD').value.trim()],answer=Number($('qAnswer').value);if(!question||options.some(x=>!x))return toast('Enter the question and all four options.');data.questions.push({subject:$('qSubject').value,question,options,answer,explanation:val('qExplanation')});save();['qText','qA','qB','qC','qD','qExplanation'].forEach(id=>$(id).value='');showCbtPanel('');toast('Question added to your bank.')}
+function parseCSV(text){const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());if(lines.length<2)return[];const parse=line=>{let a=[],v='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){a.push(v);v=''}else v+=c}a.push(v);return a};const h=parse(lines[0]).map(x=>x.trim().toLowerCase());return lines.slice(1).map(line=>{const a=parse(line),o={};h.forEach((k,i)=>o[k]=a[i]||'');const opts=[o.optiona||o.a,o.optionb||o.b,o.optionc||o.c,o.optiond||o.d];let ans=String(o.answer||o.correct||'A').trim().toUpperCase();return{subject:o.subject||'General',question:o.question||o.prompt||'',options:opts,answer:Math.max(0,['A','B','C','D'].indexOf(ans)),explanation:o.explanation||''}}).filter(q=>q.question&&q.options.every(Boolean))}
+function importQuestionBank(input){const file=input.files&&input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{let imported;if(file.name.toLowerCase().endsWith('.json')){const raw=JSON.parse(reader.result);imported=Array.isArray(raw)?raw:(raw.questions||[])}else imported=parseCSV(reader.result);imported=imported.map(q=>({subject:String(q.subject||'General'),question:String(q.question||q.prompt||''),options:Array.isArray(q.options)?q.options.slice(0,4).map(String):[q.optionA,q.optionB,q.optionC,q.optionD].map(String),answer:typeof q.answer==='string'?Math.max(0,['A','B','C','D'].indexOf(q.answer.toUpperCase())):Number(q.answer)||0,explanation:String(q.explanation||'')})).filter(q=>q.question&&q.options.length===4&&q.options.every(Boolean)&&q.answer>=0&&q.answer<4);if(!imported.length)throw Error('No valid questions found.');data.questions.push(...imported);save();toast(imported.length+' questions imported. Please review your bank.')}catch(e){toast('Could not import: '+e.message)}input.value=''};reader.readAsText(file)}
+function downloadQuestionTemplate(){const csv='subject,question,optionA,optionB,optionC,optionD,answer,explanation\nBiology,Which organelle makes ATP?,Nucleus,Mitochondrion,Ribosome,Golgi body,B,Mitochondria are the main site of aerobic ATP production.\n';const a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.href=u;a.download='kullum-question-bank-template.csv';a.click();URL.revokeObjectURL(u)}
+function renderQuestionBank(){if(!$('questionCount'))return;$('questionCount').textContent=data.questions.length+' questions saved';$('questionBankList').innerHTML=data.questions.length?data.questions.slice(-5).reverse().map(q=>'<div class="listrow"><b>'+esc(q.subject)+'</b><div>'+esc(q.question)+'</div></div>').join(''):'No questions yet. Add one manually or upload a question bank.'}
+function startCBT(){const subject=$('cbtSubject').value;let pool=data.questions.filter(q=>subject==='All'||q.subject.toLowerCase()===subject.toLowerCase());if(!pool.length)return toast('There are no questions for this subject yet.');const n=Math.max(1,Math.min(200,Number($('cbtCount').value)||20));cbtSet=pool.slice().sort(()=>Math.random()-.5).slice(0,n);cbtIndex=0;cbtAnswers={};cbtSeconds=Math.max(1,Math.min(240,Number($('cbtDuration').value)||30))*60;cbtStartedAt=Date.now();$('cbtRunner').classList.remove('hide');$('cbtResult').classList.add('hide');renderCBTQuestion();clearInterval(cbtInterval);cbtInterval=setInterval(()=>{cbtSeconds--;renderCBTClock();if(cbtSeconds<=0)finishCBT()},1000);$('cbtRunner').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderCBTClock(){$('cbtClock').textContent=String(Math.floor(cbtSeconds/60)).padStart(2,'0')+':'+String(cbtSeconds%60).padStart(2,'0')}
+function renderCBTQuestion(){const q=cbtSet[cbtIndex];if(!q)return;$('cbtProgress').textContent='Question '+(cbtIndex+1)+' of '+cbtSet.length;$('cbtBar').style.width=((cbtIndex+1)/cbtSet.length*100)+'%';$('cbtQuestion').textContent=q.question;$('cbtOptions').innerHTML=q.options.map((o,i)=>'<button class="cbt-option '+(cbtAnswers[cbtIndex]===i?'selected':'')+'" onclick="cbtChoose('+i+')"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(o)+'</span></button>').join('');renderCBTClock()}
+function cbtChoose(i){cbtAnswers[cbtIndex]=i;renderCBTQuestion()}function cbtMove(d){const n=cbtIndex+d;if(n<0)return;if(n>=cbtSet.length)return finishCBT();cbtIndex=n;renderCBTQuestion()}
+function finishCBT(){if(!cbtSet.length)return;clearInterval(cbtInterval);cbtInterval=null;let score=0;cbtSet.forEach((q,i)=>{if(cbtAnswers[i]===q.answer)score++});const attempt={name:'CBT practice',score,total:cbtSet.length,date:new Date().toLocaleString(),subject:$('cbtSubject').value};data.cbtHistory.unshift(attempt);data.mocks.unshift({name:attempt.subject+' practice',duration:Math.max(1,Math.round((Date.now()-cbtStartedAt)/60000)),date:new Date().toLocaleDateString(),score,total:cbtSet.length});save();$('cbtRunner').classList.add('hide');$('cbtResult').classList.remove('hide');$('cbtResult').innerHTML='<div class="eyebrow">PRACTICE COMPLETE</div><div class="stat">'+score+' / '+cbtSet.length+'</div><p class="muted small">'+Math.round(score/cbtSet.length*100)+'% · Review the explanations below.</p>'+cbtSet.map((q,i)=>'<div class="cbt-review '+(cbtAnswers[i]===q.answer?'correct':'wrong')+'"><b>'+(i+1)+'. '+esc(q.question)+'</b><div class="small">Your answer: '+(cbtAnswers[i]===undefined?'Not answered':String.fromCharCode(65+cbtAnswers[i])+'. '+esc(q.options[cbtAnswers[i]]))+'</div><div class="small">Correct: '+String.fromCharCode(65+q.answer)+'. '+esc(q.options[q.answer])+'</div>'+(q.explanation?'<p class="small muted">'+esc(q.explanation)+'</p>':'')+'</div>').join('');cbtSet=[];renderMocks()}
+
+const oldRenderAll=renderAll;renderAll=function(){oldRenderAll();renderQuestionBank();updateCountdown();if($('settingsName'))$('settingsName').value=data.profile.name||'';$('settingsCategory').value=data.profile.category||'Examination preparation'};
+applyTheme();renderProfilePhoto();
+if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+$('bottomNav').style.display='none';renderAll();
 </script>
 </body></html>
