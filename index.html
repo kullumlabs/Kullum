@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#12365a">
+<meta name="theme-color" content="#080F1D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>StudyOS — JAMB 2027</title>
+<title>Kullum — Every Day. A Step Closer.</title>
 <style>
 :root{
- --blue:#12365a;--blue2:#1a446c;--navy:#102b55;--ink:#172235;--muted:#718096;
- --bg:#f4f7fb;--card:#fff;--line:#e8edf4;--green:#169b62;--pale:#eaf2ff;
- --shadow:0 8px 28px rgba(25,55,95,.07);--radius:20px;
+ --blue:#5685FF;--blue2:#315FCB;--navy:#A9DFFF;--ink:#F3F7FF;--muted:#A8B7CC;
+ --bg:#080F1D;--card:rgba(16,29,49,.78);--line:rgba(169,223,255,.14);--green:#62D9BE;--pale:rgba(86,133,255,.16);
+ --shadow:0 16px 42px rgba(0,0,0,.24);--radius:22px;
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -135,16 +135,16 @@ button:focus-visible,input:focus-visible{outline:3px solid #80b4f4;outline-offse
 h1,#profileDisplayName,#profileDisplayEmail{overflow-wrap:anywhere}
 .tabs{display:flex;gap:7px;overflow-x:auto;padding:12px 16px 4px}
 .tabs button{flex:none;border:1px solid #dce6f3;background:#fff;color:var(--navy);border-radius:20px;padding:8px 13px;font-size:12px;font-weight:750}
-.tabs button.active{background:var(--navy);color:#fff}
+body.dark .tabs button.active{background:var(--navy);color:#fff}
 .class-card{background:var(--navy);color:#fff;border-radius:19px;padding:16px;margin:13px 0}
 .class-card div{margin-top:8px;font-size:13px}
 .menu-item{text-decoration:none}
 .brand{display:flex;align-items:center;gap:9px}.brand img{width:40px;height:40px;border-radius:11px}
-.brand span{color:#e5b93c}.avatar{background:#c9a227;border-color:#e5c35a}
+.brand span{color:#5685FF}.avatar{background:#c9a227;border-color:#e5c35a}
 header{border-radius:0}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:13px 16px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:visible}
 .tabs button{border:1px solid transparent;border-radius:4px;background:none;font-size:13px;padding:11px}
-.tabs button.active{background:#fff;border-color:#c9a227;color:var(--navy)}
+body.dark .tabs button.active{background:#fff;border-color:#c9a227;color:var(--navy)}
 .mock{background:#002749;color:#fff;border:2px solid #c9a227;border-radius:22px;padding:20px;margin:13px 0}
 .mock small{color:#e5c35a;font-weight:800;letter-spacing:1.5px}.mock h2{margin:7px 0;font-size:22px}
 .mock a{display:block;text-align:center;background:#c9a227;color:#002749;font-weight:850;padding:13px;border-radius:13px;text-decoration:none;margin-top:14px}
@@ -155,25 +155,59 @@ header{border-radius:0}
 #splash{position:fixed;inset:0;z-index:99;background:#002749;color:#fff;display:grid;place-content:center;justify-items:center;gap:18px;font-size:30px;animation:bye .4s 1.3s forwards}
 #splash img{width:150px;height:150px;border-radius:34px}#splash span{color:#e5b93c}
 @keyframes bye{to{opacity:0;visibility:hidden}}
-.drawer{background:#002749;color:#fff;padding:14px 22px}.drawer button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #ffffff22;color:#cdd9e8;padding:14px 0;font-size:15px}
+body.dark .drawer{background:#002749;color:#fff;padding:14px 22px}.drawer button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #ffffff22;color:#cdd9e8;padding:14px 0;font-size:15px}
 .who small{display:block;color:#9fb1c8;margin-bottom:8px}.drawer p{font-size:13px}
-footer{margin:28px -16px 0;background:#002749;color:#9fb1c8;padding:24px}footer b{display:block;color:#fff;letter-spacing:4px}footer em{color:#e5b93c;font-style:normal;font-size:13px}
+footer{margin:28px -16px 0;background:#002749;color:#9fb1c8;padding:24px}footer b{display:block;color:#fff;letter-spacing:4px}body.dark footer em{color:#e5b93c;font-style:normal;font-size:13px}
 footer div{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}footer a{color:#cdd9e8;text-decoration:none;font-size:13px}
 body.dark{--ink:#e8eef8;--muted:#9fb1c8;--bg:#0b1524;--card:#14233a;--line:#263957;--navy:#e8eef8;--blue:#8fb8e8;--pale:#1d3150;background:var(--bg);color:var(--ink);color-scheme:dark}
 body.dark :is(.app,main){background:var(--bg)}
 body.dark :is(.hero-card,.metric,.quick,.panel,.bottom-nav,input,select,textarea,.secondary,.menu-item,.tabs,.tabs button.active,.class-card,.pomodoro-presets button,.welcome-start){background:#14233a;color:#e8eef8;border-color:#263957}
 body.dark .tabs button.active{border-color:#c9a227}
+
+/* KULLUM DESIGN SYSTEM 1.0 — Midnight Sapphire / Electric Blue / Liquid Glass */
+:root{color-scheme:dark;--k-bg:#080F1D;--k-surface:#101D31;--k-elevated:#162740;--k-blue:#5685FF;--k-ice:#A9DFFF;--k-white:#F3F7FF;--k-muted:#A8B7CC;--k-border:rgba(169,223,255,.15);--k-glass:rgba(16,29,49,.68)}
+html,body{background:var(--k-bg)!important;color:var(--k-white)!important}
+body{background-image:radial-gradient(ellipse at 12% -8%,rgba(86,133,255,.16),transparent 38%),radial-gradient(ellipse at 100% 35%,rgba(98,217,190,.055),transparent 34%)}
+.app{background:transparent!important}
+body.dark{--ink:#F3F7FF;--muted:#A8B7CC;--bg:#080F1D;--card:rgba(16,29,49,.78);--line:rgba(169,223,255,.14);--blue:#5685FF;--navy:#A9DFFF;--pale:rgba(86,133,255,.16)}
+header{background:linear-gradient(145deg,rgba(16,29,49,.96),rgba(22,39,64,.88))!important;border:1px solid var(--k-border);border-top:0;border-radius:0 0 28px 28px;box-shadow:0 14px 38px rgba(0,0,0,.18);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%)}
+body.dark :is(.hero-card,.metric,.quick,.panel,.menu-item,.class-card,.mock){background:linear-gradient(145deg,rgba(22,39,64,.82),rgba(16,29,49,.72))!important;color:var(--k-white)!important;border:1px solid var(--k-border)!important;box-shadow:0 12px 32px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.045)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
+.quick .qicon,.metric-icon,.subject-dot,.profile-avatar,.date-pill,.topic-count{background:rgba(86,133,255,.16)!important;color:var(--k-ice)!important}
+body.dark .bottom-nav{background:rgba(8,15,29,.78)!important;border:1px solid var(--k-border)!important;border-bottom:0;backdrop-filter:blur(28px) saturate(180%)!important;-webkit-backdrop-filter:blur(28px) saturate(180%)!important;box-shadow:0 -12px 35px rgba(0,0,0,.2)}
+.nav-btn{color:#8293AD!important}.nav-btn.active{color:var(--k-ice)!important}
+body.dark :is(input[type=text],input[type=email],input[type=date],input[type=file],select,textarea){background:rgba(8,15,29,.62)!important;color:var(--k-white)!important;border:1px solid var(--k-border)!important;border-radius:14px!important}
+input::placeholder,textarea::placeholder{color:#8293AD!important}
+.primary{background:linear-gradient(135deg,#5685FF,#3768E8)!important;color:white!important;border:1px solid rgba(169,223,255,.22);box-shadow:0 8px 22px rgba(48,99,226,.25)!important;border-radius:15px!important}
+body.dark :is(.secondary,.pomodoro-presets button){background:rgba(86,133,255,.10)!important;color:var(--k-ice)!important;border:1px solid var(--k-border)!important;border-radius:13px!important}
+.pomodoro-presets button.selected{background:var(--k-blue)!important;color:white!important}
+.progress-track{background:rgba(169,223,255,.12)!important}.progress-fill{background:linear-gradient(90deg,#5685FF,#62D9BE)!important}
+.tag{background:rgba(98,217,190,.13)!important;color:#62D9BE!important}
+.task,.subject-row,.dayline,.syllabus-topic{border-color:rgba(169,223,255,.10)!important}
+.eyebrow,.page-sub,.notice,.metric small,.subject-info small,.progress-foot{color:var(--k-muted)!important}
+.big-number,.timer-num{color:var(--k-white)!important}
+body.dark .tabs{background:rgba(16,29,49,.66)!important;border:1px solid var(--k-border)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+body.dark .tabs button{color:var(--k-muted)!important}body.dark .tabs button.active{background:rgba(86,133,255,.18)!important;color:var(--k-white)!important;border:1px solid rgba(86,133,255,.45)!important}
+body.dark .drawer{background:rgba(16,29,49,.96)!important;border:1px solid var(--k-border);border-radius:0 0 22px 22px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+body.dark .top-actions button{background:rgba(255,255,255,.08)!important;border:1px solid var(--k-border)!important;border-radius:14px!important}
+.welcome-screen{background:radial-gradient(ellipse at 80% 10%,rgba(86,133,255,.28),transparent 38%),linear-gradient(155deg,#080F1D,#101D31 65%,#162740)!important}
+.welcome-brand span,.timer-mark span{color:var(--k-ice)!important}.welcome-start{background:linear-gradient(135deg,#5685FF,#3768E8)!important;color:white!important;border:1px solid rgba(255,255,255,.2);border-radius:16px!important}
+.fullscreen-timer{background:radial-gradient(circle at 50% 28%,#1b3760,#080F1D 72%)!important}.timer-ring{border-color:rgba(169,223,255,.18)!important;border-top-color:var(--k-ice)!important}
+body.dark footer{background:rgba(8,15,29,.72)!important;border-top:1px solid var(--k-border);color:var(--k-muted)!important}body.dark footer b{color:var(--k-white)!important;letter-spacing:2px!important}body.dark footer em{color:var(--k-ice)!important}
+.small-danger{background:rgba(255,119,127,.10)!important;color:#FF9A9F!important;border-color:rgba(255,119,127,.24)!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--k-blue)!important;outline-offset:3px!important}
+@media(prefers-reduced-transparency:reduce){.hero-card,.metric,.quick,.panel,.menu-item,.bottom-nav,header,.tabs,.drawer{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
 </style>
 </head>
-<body>
+<body class="dark">
 
 <div class="welcome-screen" id="welcomeScreen">
  <div class="welcome-brand">Study<span>OS</span></div>
  <div class="welcome-center">
   <img class="welcome-avatar" id="welcomeAvatar" alt="Your profile picture" style="display:none">
   <div class="welcome-avatar" id="welcomeInitial">S</div>
-  <div class="welcome-kicker">YOUR JAMB 2027 JOURNEY</div>
-  <h1 class="welcome-title" id="welcomeTitle">Welcome to<br>StudyOS.</h1>
+  <div class="welcome-kicker">EVERY DAY. A STEP CLOSER.</div>
+  <h1 class="welcome-title" id="welcomeTitle">Welcome to<br>Kullum.</h1>
   <p class="welcome-copy" id="welcomeCopy">Your goals start with one focused session. When you're ready, let's begin.</p>
  </div>
  <div><button class="welcome-start" id="beginButton">Begin studying</button><div class="welcome-footer">Small steps. Consistent progress.</div></div>
@@ -190,10 +224,10 @@ body.dark .tabs button.active{border-color:#c9a227}
 </div>
 
 <div class="app">
-<div id="splash"><img src="data:image/jpeg;base64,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" alt="StudyOS"><b>Study<span>OS</span></b></div>
+<div id="splash"><img src="data:image/jpeg;base64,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" alt="Kullum"><b>Study<span>OS</span></b></div>
 <header>
- <div class="topline"><div class="brand"><img src="data:image/jpeg;base64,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" alt="">Study<span>OS</span></div><div class="top-actions"><button id="bellBtn" aria-label="Reminders">🔔</button><div class="avatar">S</div><button id="drawerBtn" aria-label="Open menu">☰</button></div></div>
- <div class="greeting" id="greeting">YOUR JAMB 2027 PREPARATION</div>
+ <div class="topline"><div class="brand"><img src="icon-192.png" alt="Kullum logo">Kullum</div><div class="top-actions"><button id="bellBtn" aria-label="Reminders">🔔</button><div class="avatar">S</div><button id="drawerBtn" aria-label="Open menu">☰</button></div></div>
+ <div class="greeting" id="greeting">YOUR LEARNING JOURNEY</div>
  <h1 id="headerWelcome">Good to see you.<br>Let's make today count.</h1>
  <p class="header-sub">One focused day at a time. Keep your preparation moving.</p>
 </header>
@@ -339,7 +373,7 @@ body.dark .tabs button.active{border-color:#c9a227}
  </section>
 
  <section id="menu" class="screen">
-  <h2 class="page-title">Menu & profile</h2><p class="page-sub">Manage your StudyOS profile and app preferences.</p>
+  <h2 class="page-title">Menu & profile</h2><p class="page-sub">Manage your Kullum profile and app preferences.</p>
   <div class="panel">
    <div class="profile-photo-wrap">
     <img class="profile-photo" id="profilePhotoPreview" alt="Profile picture" style="display:none">
@@ -350,7 +384,7 @@ body.dark .tabs button.active{border-color:#c9a227}
   </div>
   <div class="section-row"><h2>Your JAMB syllabus</h2></div>
   <div class="panel">
-   <p class="notice">Upload a PDF, Word (.docx), or text syllabus here. StudyOS extracts the text for your Syllabus page.</p>
+   <p class="notice">Upload a PDF, Word (.docx), or text syllabus here. Kullum extracts the text for your Syllabus page.</p>
    <div class="field"><label class="pick secondary">Upload syllabus file<input type="file" id="profileSyllabusFile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"></label></div>
    <div class="field"><label for="profileImportSubject">Default subject</label><select id="profileImportSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option></select></div>
    <div class="status" id="profileSyllabusStatus" aria-live="polite"></div>
@@ -373,7 +407,7 @@ body.dark .tabs button.active{border-color:#c9a227}
   </div>
  </section>
 
-<footer><b>STUDYOS</b><em>One focused day at a time.</em>
+<footer><b>KULLUM</b><em>One focused day at a time.</em>
  <div><a href="https://kairo.techmedng.com" target="_blank" rel="noopener">KAIRO (free CBT)</a><a href="https://techmedng.com/quizzes" target="_blank" rel="noopener">Quizzes</a><a href="https://techmedng.com/dashboard/" target="_blank" rel="noopener">TECHMED dashboard</a><a href="https://techmedng.com/resources?view=bookshelf" target="_blank" rel="noopener">Study books</a></div></footer>
 </main>
 <nav class="bottom-nav" aria-label="Main navigation">
@@ -457,7 +491,7 @@ $("datePicker").addEventListener("change",e=>{selected=e.target.value||today();r
 $("saveFocus").addEventListener("click",()=>{const r=ensure();r.focus=$("focusText").value.trim();r.hours=$("hours").value;saveDB();renderProgress();safeStatus("planStatus","Focus target saved.")});
 $("saveNotes").addEventListener("click",()=>{ensure().notes=$("notesText").value;saveDB();renderProgress();safeStatus("notesStatus","Reflection saved.")});
 $("exportBtn").addEventListener("click",()=>{
- const data=JSON.stringify({app:"StudyOS",version:1,exportedAt:new Date().toISOString(),records:db,profile,syllabus,welcomeSeen},null,2);
+ const data=JSON.stringify({app:"Kullum",version:1,exportedAt:new Date().toISOString(),records:db,profile,syllabus,welcomeSeen},null,2);
  try{const blob=new Blob([data],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="studyos-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);safeStatus("appStatus","Backup export started.")}
  catch(e){$("exportFallback").classList.remove("hidden");$("exportFallback").value=data;$("exportFallback").focus();$("exportFallback").select();safeStatus("appStatus","Copy the backup text shown below and keep it somewhere safe.")}
 });
@@ -516,10 +550,10 @@ function renderProfile(){
    preview.removeAttribute("src");preview.style.display="none";$("profileInitial").style.display="grid";
    welcomeImg.removeAttribute("src");welcomeImg.style.display="none";welcomeInitial.style.display="grid";
   }
-  $("welcomeTitle").innerHTML=profile.name?"Welcome back,<br>"+esc(profile.name)+".":"Welcome to<br>StudyOS.";
-  $("welcomeCopy").textContent=profile.name?"Your JAMB 2027 preparation is waiting. Ready to make today count?":"Your goals start with one focused session. When you're ready, let's begin.";
+  $("welcomeTitle").innerHTML=profile.name?"Welcome back,<br>"+esc(profile.name)+".":"Welcome to<br>Kullum.";
+  $("welcomeCopy").textContent=profile.name?"Your learning journey is waiting. Ready to make today count?":"Your goals start with one focused session. When you're ready, let's begin.";
   $("headerWelcome").innerHTML=profile.name?"Welcome, "+esc(profile.name)+".<br>Let's make today count.":"Good to see you.<br>Let's make today count.";
-  document.title=profile.name?profile.name+" — StudyOS":"StudyOS — JAMB 2027";
+  document.title=profile.name?profile.name+" — Kullum":"Kullum — Every Day. A Step Closer.";
 }
 
 $("profilePhoto").addEventListener("change",e=>{
@@ -665,7 +699,7 @@ $("restoreFile").addEventListener("change",async e=>{
  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
  try{
   const d=JSON.parse(await file.text());
-  if(d.app!=="StudyOS"||!obj(d.records))throw new Error("format");
+  if(!["Kullum","StudyOS"].includes(d.app)||!obj(d.records))throw new Error("format");
   Object.entries(d.records).forEach(([k,v])=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&obj(v))db[k]=v});
   const have=new Set(syllabus.map(t=>t.id));
   (Array.isArray(d.syllabus)?d.syllabus:[]).forEach(t=>{if(obj(t)&&typeof t.topic==="string"&&typeof t.id==="string"&&!have.has(t.id))syllabus.push(t)});
@@ -673,7 +707,7 @@ $("restoreFile").addEventListener("change",async e=>{
   profile={examDate:String(p.examDate||profile.examDate||""),name:String(p.name||profile.name),email:String(p.email||profile.email),photo:String(p.photo||"").startsWith("data:image/")?p.photo:profile.photo};
   const saved=saveDB();refresh();renderProfile();renderSyllabus();
   safeStatus("appStatus",saved?"Backup restored.":"Backup loaded for now, but it could not be saved.");
- }catch(err){safeStatus("appStatus","That is not a StudyOS backup file.")}
+ }catch(err){safeStatus("appStatus","That is not a Kullum backup file.")}
 });
 const WEEK=[null,["Biology","Chemistry"],["English","Physics"],["Biology","Chemistry"],["Physics","English"],["Chemistry","Biology"],["Physics","English"]];
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];

@@ -1,13 +1,13 @@
 {
 "id": "/StudyOS-/",
-"name": "StudyOS",
-"short_name": "StudyOS",
-"description": "Your personal JAMB study companion.",
+"name": "Kullum",
+"short_name": "Kullum",
+"description": "Your Personal Learning & Productivity Platform.",
 "start_url": "/StudyOS-/",
 "scope": "/StudyOS-/",
 "display": "standalone",
-"background_color": "#12274a",
-"theme_color": "#12365a",
+"background_color": "#080F1D",
+"theme_color": "#080F1D",
 "icons": [
 {
 "src": "icon-192.png",
